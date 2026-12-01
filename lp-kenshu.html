@@ -271,6 +271,54 @@ img{display:block;max-width:100%;height:auto}
 .sets div span.num{font-size:20px;line-height:1}
 .more{display:inline-flex;align-items:center;gap:6px;margin-top:16px;font-weight:900;color:var(--board);text-underline-offset:3px}
 @media (max-width:860px){.jobpanel{grid-template-columns:minmax(0,1fr)}.jobpanel .l{border-right:0;border-bottom:1px solid var(--line)}}
+/* 職種別：色分け（文書＝緑、データ＝青、照合＝黄、自動化＝朱）とアイコン */
+.jobtabs button{display:inline-flex;align-items:center;gap:7px}
+.jobtabs button svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.jobtabs button small{margin-left:0}
+.jobpanel{display:block;box-shadow:0 10px 24px rgba(21,35,30,.07)}
+.jobpanel>.jh{display:flex;align-items:center;gap:18px;padding:20px 26px;background:var(--board);color:#fff;background-image:repeating-linear-gradient(97deg,rgba(255,255,255,.03) 0 3px,transparent 3px 9px)}
+.jh .ji{flex:none;width:72px;height:72px;border-radius:50%;background:var(--marker);display:grid;place-items:center;box-shadow:0 0 0 5px rgba(255,229,94,.25)}
+.jh .ji svg{width:40px;height:40px;fill:none;stroke:var(--ink);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.jh h3{font-size:26px;color:#fff}
+.jh .who{color:var(--chalk-2);font-size:14px}
+.jh .tot{margin-left:auto;text-align:right;font-size:12.5px;font-weight:700;color:var(--chalk-2);white-space:nowrap;line-height:1.5}
+.jh .tot b{display:block;font-family:var(--num);font-size:42px;line-height:1;color:var(--marker)}
+.jobpanel>.jb{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);padding:0}
+.jb>div{padding:24px 26px;min-width:0}
+.jb .jl{background:#F7FAF8;border-right:1px solid var(--line)}
+.jb h4{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--ink)}
+.jb h4:first-child{margin-top:0}
+.jb h4 i{width:11px;height:11px;border-radius:3px;flex:none}
+.chips.doc span,.chips.dat span{display:inline-flex;align-items:center;gap:6px;border:0;padding:5px 12px 5px 9px;border-radius:99px}
+.chips.doc span{background:#DCEDE5;color:#0F4C3F}
+.chips.dat span{background:#DDE9F4;color:#1F5688}
+.chips svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.stair{display:grid;gap:6px;margin-top:2px}
+.stair div{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 14px;border-radius:6px;font-size:14px;font-weight:700;color:#fff;line-height:1.5}
+.stair div b{font-size:12px;font-weight:900;background:rgba(255,255,255,.24);border-radius:99px;padding:1px 10px;white-space:nowrap}
+.stair div .num{font-size:22px;line-height:1}
+.stair .s1{background:#0F4C3F;margin-right:16%}
+.stair .s2{background:#2D6A9F;margin-right:8%}
+.stair .s3{background:#CF3F1F}
+.can2{display:grid;gap:10px}
+.can2 li{display:grid;grid-template-columns:48px minmax(0,1fr);gap:14px;align-items:start;padding:14px 16px 14px 14px;border-radius:8px;font-size:15px;line-height:1.75}
+.can2 li i{width:48px;height:48px;border-radius:10px;display:grid;place-items:center}
+.can2 li i svg{width:28px;height:28px;fill:none;stroke:#fff;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.can2 li em{font-style:normal;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:900;line-height:1.5;margin-bottom:2px}
+.can2 li em small{font-size:11px;font-weight:700;border-radius:99px;padding:0 8px;background:#fff;border:1px solid currentColor}
+.can2 li b{font-weight:900}
+.can2 .k1{background:#E3F0EA}.can2 .k1 i{background:#0F4C3F}.can2 .k1 em{color:#0F4C3F}
+.can2 .k2{background:#E4EEF6}.can2 .k2 i{background:#2D6A9F}.can2 .k2 em{color:#1F5688}
+.can2 .k3{background:#FFF6DC}.can2 .k3 i{background:#F2B735}.can2 .k3 i svg{stroke:#15231E}.can2 .k3 em{color:#7A5200}
+.can2 .k4{background:#FCEBE5}.can2 .k4 i{background:#CF3F1F}.can2 .k4 em{color:#A93217}
+.jobpanel>.jf{padding:16px 26px 20px;border-top:1px dashed var(--line);display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 18px;align-items:center;background:#fff}
+.jf>b{font-size:13.5px;font-weight:900;color:var(--board)}
+.jflow{display:flex;flex-wrap:wrap;gap:8px 6px;align-items:center;font-size:13.5px;font-weight:700}
+.jflow span{display:inline-flex;align-items:center;gap:7px;border:1.5px solid var(--line);border-radius:99px;padding:5px 14px 5px 9px;background:#F7FAF8}
+.jflow span svg{width:20px;height:20px;fill:none;stroke:var(--board);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.jflow u{text-decoration:none;color:var(--red);font-weight:900}
+@media (max-width:860px){.jobpanel>.jb{grid-template-columns:minmax(0,1fr)}.jb .jl{border-right:0;border-bottom:1px solid var(--line)}.jh .tot{display:none}.jobpanel>.jf{grid-template-columns:minmax(0,1fr)}.stair .s1,.stair .s2{margin-right:0}}
+@media (max-width:480px){.jobpanel>.jh{padding:16px;gap:14px}.jh .ji{width:56px;height:56px}.jh .ji svg{width:30px;height:30px}.jh h3{font-size:21px}.jb>div{padding:20px 16px}.jobpanel>.jf{padding:14px 16px 18px}}
 
 /* 研修画面の紹介 */
 .scr{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:40px;align-items:center;margin-top:56px}
@@ -1440,17 +1488,37 @@ var JOBS=[
 ];
 (function(){
  var tabs=$('#jobTabs'),panel=$('#jobPanel');
- tabs.innerHTML=JOBS.map(function(j,i){return '<button role="tab" id="jt'+i+'" aria-selected="'+(i===0)+'" data-j="'+i+'">'+esc(j.n)+'<small>'+esc(j.ind)+'</small></button>'}).join('');
+ var IC={
+  biz:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/>',
+  calc:'<rect x="5" y="2.5" width="14" height="19" rx="2"/><path d="M8.500 7h7"/><path d="M8.500 11.500h.01M12 11.500h.01M15.500 11.500h.01M8.500 15h.01M12 15h.01M15.500 15h.01M8.500 18h.01M12 18h.01M15.500 18h.01" stroke-width="2.6"/>',
+  hr:'<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.500 2.700-5.500 6-5.500s6 2 6 5.500"/><circle cx="17" cy="9" r="2.5"/><path d="M16.500 14.600c2.700.200 4.500 2 4.500 4.900"/>',
+  helm:'<path d="M4 16a8 8 0 0 1 16 0"/><path d="M2.500 16h19v2.500h-19z"/><path d="M10 8.300V13M14 8.300V13"/>',
+  fac:'<path d="M3 21V10l6 4v-4l6 4V5h4v16z"/><path d="M7 17.500h2M12 17.500h2"/>',
+  shop:'<path d="M4 10.500V20h16v-9.500"/><path d="M3 10l2-6h14l2 6a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0z"/><path d="M10 20v-5h4v5"/>',
+  care:'<path d="M12 20.500s-7.500-4.600-7.500-10A4 4 0 0 1 12 8a4 4 0 0 1 7.500 2.500c0 5.400-7.500 10-7.500 10z"/>',
+  med:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2.800h6V4"/><path d="M12 9.500v6M9 12.500h6"/>',
+  home:'<path d="M3 11.500L12 4l9 7.500"/><path d="M5.500 10v10h13V10"/><path d="M10 20v-5.500h4V20"/>',
+  doc:'<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/>',
+  dat:'<path d="M4 20h16"/><path d="M7 17v-5M12 17V7M17 17v-8" stroke-width="2.6"/>',
+  chk:'<rect x="3" y="4" width="7.5" height="11" rx="1.2"/><rect x="13.5" y="4" width="7.5" height="11" rx="1.2"/><path d="M8 19l2.600 2.600L16 16.500"/>',
+  auto:'<circle cx="5" cy="12" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M7.500 12H11l3-6h2.500M11 12l3 6h2.500"/>',
+  ai:'<rect x="4" y="5" width="16" height="12" rx="2.5"/><path d="M9 21h6M12 17v4"/><path d="M12 7.800l.900 2.300 2.300.900-2.300.900-.900 2.300-.900-2.300-2.300-.900 2.300-.900z"/>',
+  eye:'<circle cx="11" cy="8" r="3.5"/><path d="M4 20.500c0-3.800 3-6 7-6 1 0 2 .150 2.900.450"/><path d="M15 18.500l2.200 2.200 4.300-4.700"/>'
+ },ICJ=['biz','calc','hr','helm','fac','shop','care','med','home'];
+ function svg(k){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+IC[k]+'</svg>'}
+ tabs.innerHTML=JOBS.map(function(j,i){return '<button role="tab" id="jt'+i+'" aria-selected="'+(i===0)+'" data-j="'+i+'">'+svg(ICJ[i])+esc(j.n)+'<small>'+esc(j.ind)+'</small></button>'}).join('');
  function render(i){var j=JOBS[i];
-  panel.innerHTML='<div class="l"><h3>'+esc(j.n)+'</h3><p class="who">'+esc(j.ind)+' ｜ '+esc(j.who)+'</p>'+
-   '<h4>題材にする書類</h4><div class="chips">'+j.doc.map(function(d){return '<span>'+esc(d)+'</span>'}).join('')+'</div>'+
-   '<h4>題材にするデータ</h4><div class="chips">'+j.data.map(function(d){return '<span>'+esc(d)+'</span>'}).join('')+'</div>'+
-   '<h4>3回の研修</h4><div class="sets"><div><b>初級1</b><span>'+esc(j.n)+'の文書業務を効率化する</span><span class="num">10h</span></div><div><b>初級2</b><span>'+esc(j.n)+'のデータと記録を活用する</span><span class="num">10h</span></div><div><b>中級</b><span>'+esc(j.n)+'の業務の流れを自動化する</span><span class="num">10h</span></div></div></div>'+
-   '<div><h4 style="margin-top:0">受講後にできるようになること</h4><ul class="can">'+
-   '<li><i>文書</i><span><b>'+esc(j.doc[0])+'・'+esc(j.doc[1])+'</b>を、AIの下書きから仕上げられる。事実と数値を確かめる手順も身につく。</span></li>'+
-   '<li><i>データ</i><span><b>'+esc(j.data[0])+'</b>をAIで集計・整理し、検算したうえで報告にまとめられる。</span></li>'+
-   '<li><i>照合</i><span><b>'+esc(j.check)+'</b>の食い違いをAIで洗い出し、人が確認する手順を組める。</span></li>'+
-   '<li><i>自動化</i><span><b>'+esc(j.flow)+'</b>を分解し、AIに任せる部分と人が確認する部分を設計できる。</span></li></ul></div>';
+  panel.innerHTML='<div class="jh"><span class="ji">'+svg(ICJ[i])+'</span><div><h3>'+esc(j.n)+'</h3><p class="who">'+esc(j.ind)+' ｜ '+esc(j.who)+'</p></div><p class="tot"><b>30h</b>3回・1年分の研修</p></div>'+
+   '<div class="jb"><div class="jl">'+
+   '<h4><i style="background:#0F4C3F"></i>題材にする書類</h4><div class="chips doc">'+j.doc.map(function(d){return '<span>'+svg('doc')+esc(d)+'</span>'}).join('')+'</div>'+
+   '<h4><i style="background:#2D6A9F"></i>題材にするデータ</h4><div class="chips dat">'+j.data.map(function(d){return '<span>'+svg('dat')+esc(d)+'</span>'}).join('')+'</div>'+
+   '<h4><i style="background:#F2B735"></i>3回の研修（1回10時間）</h4><div class="stair"><div class="s1"><b>初級1</b><span>'+esc(j.n)+'の文書業務を効率化する</span><span class="num">10h</span></div><div class="s2"><b>初級2</b><span>'+esc(j.n)+'のデータと記録を活用する</span><span class="num">10h</span></div><div class="s3"><b>中級</b><span>'+esc(j.n)+'の業務の流れを自動化する</span><span class="num">10h</span></div></div></div>'+
+   '<div class="jr"><h4>受講後にできるようになること</h4><ul class="can2">'+
+   '<li class="k1"><i>'+svg('doc')+'</i><span><em>文書<small>初級1</small></em><b>'+esc(j.doc[0])+'・'+esc(j.doc[1])+'</b>を、AIの下書きから仕上げられる。事実と数値を確かめる手順も身につく。</span></li>'+
+   '<li class="k2"><i>'+svg('dat')+'</i><span><em>データ<small>初級2</small></em><b>'+esc(j.data[0])+'</b>をAIで集計・整理し、検算したうえで報告にまとめられる。</span></li>'+
+   '<li class="k3"><i>'+svg('chk')+'</i><span><em>照合<small>初級2</small></em><b>'+esc(j.check)+'</b>の食い違いをAIで洗い出し、人が確認する手順を組める。</span></li>'+
+   '<li class="k4"><i>'+svg('auto')+'</i><span><em>自動化<small>中級</small></em><b>'+esc(j.flow)+'</b>を分解し、AIに任せる部分と人が確認する部分を設計できる。</span></li></ul></div></div>'+
+   '<div class="jf"><b>研修で身につく進め方</b><div class="jflow"><span>'+svg('doc')+'いつもの書類・データ</span><u>→</u><span>'+svg('ai')+'AIで下書き・集計</span><u>→</u><span>'+svg('eye')+'人が確かめて仕上げる</span></div></div>';
   panel.setAttribute('aria-labelledby','jt'+i);
   $$('button',tabs).forEach(function(b,k){b.setAttribute('aria-selected',k===i?'true':'false')});
  }
