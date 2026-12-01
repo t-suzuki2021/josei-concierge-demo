@@ -329,6 +329,25 @@ img{display:block;max-width:100%;height:auto}
 .notes li{padding-left:1.2em;text-indent:-1.2em}
 .notes li::before{content:"※ "}
 
+/* 1人あたりの費用 */
+.per{margin-top:26px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:24px 24px 20px}
+.per h3{font-size:19px;font-weight:900;line-height:1.5}
+.per h3 small{display:block;font-size:12.5px;font-weight:500;color:var(--muted)}
+.perflow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:16px;align-items:stretch}
+.pf{border:1.5px solid var(--line);border-radius:8px;padding:12px 12px 10px;min-width:0;background:#F7FAF8;position:relative;display:flex;flex-direction:column;gap:2px}
+.pf span{font-size:12.5px;font-weight:900;line-height:1.5}
+.pf b{font-size:30px;line-height:1.1;white-space:nowrap}
+.pf b small{font-size:14px;font-weight:700}
+.pf em{font-style:normal;font-size:11.5px;color:var(--muted);line-height:1.5}
+.pf.minus{background:var(--tint);border-color:var(--board-l);border-style:dashed}
+.pf.minus b{color:var(--board)}
+.pf.goal{background:#FFF4EE;border:2.5px solid var(--red)}
+.pf.goal b{color:var(--red);font-size:36px}
+.pf:not(:last-child)::after{content:"";position:absolute;right:-9px;top:50%;width:8px;height:8px;border-top:2.5px solid var(--ink);border-right:2.5px solid var(--ink);transform:translateY(-50%) rotate(45deg);z-index:1}
+.taxnote{margin-top:14px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start;background:#FFFBE3;border:1px solid #EAD98F;border-radius:6px;padding:12px 16px;font-size:13.5px;line-height:1.8}
+.taxnote b.t{font-size:12px;background:var(--ink);color:#fff;border-radius:3px;padding:1px 9px;white-space:nowrap;margin-top:3px}
+@media (max-width:900px){.perflow{grid-template-columns:minmax(0,1fr)}.pf{flex-direction:row;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 12px}.pf em{flex-basis:100%}.pf:not(:last-child)::after{right:auto;left:50%;top:auto;bottom:-9px;transform:translateX(-50%) rotate(135deg)}}
+
 /* 試算 */
 .sim{margin-top:26px;display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);background:var(--card);border:2px solid var(--ink);border-radius:8px;overflow:hidden}
 .sim>div{padding:26px;min-width:0}
@@ -358,6 +377,8 @@ img{display:block;max-width:100%;height:auto}
 .vizlg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:12px;color:var(--muted);margin-top:6px}
 .vizlg span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;background:var(--board)}
 .vizlg span+span::before{background:var(--red)}
+.viz .c{background:var(--amber)}
+.vizlg span:nth-child(2)::before{background:var(--amber)}
 .eff{margin-top:18px;padding:16px 18px;border-radius:6px;background:#FFFBE3;border:1px solid #EAD98F}
 .eff h4{font-size:14px;font-weight:900}
 .eff .line{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin-top:6px;font-weight:700;font-size:14px}
@@ -429,7 +450,19 @@ img{display:block;max-width:100%;height:auto}
 .faq summary::before{content:"Q";position:absolute;left:18px;top:12px;font-family:var(--num);font-size:26px;color:var(--board);line-height:1.2}
 .faq summary::after{content:"";position:absolute;right:20px;top:24px;width:12px;height:12px;border-right:2.5px solid var(--ink);border-bottom:2.5px solid var(--ink);transform:rotate(45deg);transition:transform .2s}
 .faq details[open] summary::after{transform:rotate(-135deg);top:28px}
-.faq .a{padding:0 22px 18px 54px;font-size:14.5px;color:#34433D;line-height:1.9}
+.faq .a{padding:0 22px 20px 54px;font-size:14.5px;color:#34433D;line-height:1.9}
+.faq .a p+p,.faq .a ul,.faq .a ol,.faq .a .scrollx,.faq .a ul+p,.faq .a ol+p,.faq .a .scrollx+p{margin-top:10px}
+.faq .a b{font-weight:900;color:var(--ink)}
+.faq .a ul,.faq .a ol{display:grid;gap:5px}
+.faq .a ul li{padding-left:16px;position:relative}
+.faq .a ul li::before{content:"";position:absolute;left:2px;top:.85em;width:8px;height:2px;background:var(--board)}
+.faq .a ol{counter-reset:q}
+.faq .a ol li{counter-increment:q;padding-left:28px;position:relative}
+.faq .a ol li::before{content:counter(q);position:absolute;left:0;top:.28em;width:20px;height:20px;border-radius:50%;background:var(--board);color:#fff;font-family:var(--num);font-size:13px;line-height:20px;text-align:center}
+.faq .a .eg{background:#F3F7F5;border-left:4px solid var(--board);padding:10px 14px;border-radius:0 6px 6px 0}
+.faq .a .otbl{margin-top:0;font-size:13.5px}
+.faq .a .otbl td{text-align:center}
+@media (max-width:560px){.faq .a{padding-left:20px}}
 
 /* 参照資料 */
 .refs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
@@ -790,6 +823,19 @@ footer nav{display:flex;flex-wrap:wrap;gap:4px 18px}
    </div>
   </div>
 
+  <div class="per rv" id="price">
+   <h3>1人あたりの費用<small>中小企業が、1回10時間の研修を、通学制または同時双方向のオンラインで受ける場合</small></h3>
+   <div class="perflow">
+    <div class="pf"><span>研修費（定価・税込）</span><b class="num">400,000<small>円</small></b><em>1人・1回10時間</em></div>
+    <div class="pf minus"><span>経費助成（75%）</span><b class="num">−300,000<small>円</small></b><em>国から、あとで入金</em></div>
+    <div class="pf"><span>助成後の負担</span><b class="num">100,000<small>円</small></b><em>400,000円 − 300,000円</em></div>
+    <div class="pf minus"><span>消費税の控除分</span><b class="num">−36,363<small>円</small></b><em>研修費に含まれる消費税</em></div>
+    <div class="pf goal"><span>実質の負担</span><b class="num">63,637<small>円</small></b><em>この金額 × 受講する人数</em></div>
+   </div>
+   <div class="taxnote"><b class="t">消費税の控除分とは</b><span>研修費40万円（税込）には、消費税36,363円が含まれています。消費税を納めている会社（課税事業者で、原則課税の場合）は、この分を、納める消費税から差し引けます（仕入税額控除）。免税事業者や簡易課税の会社には当てはまりません。税務の扱いは、顧問税理士にご確認ください。</span></div>
+   <p class="src">このほかに、賃金助成として1人あたり10,000円（10時間 × 1,000円）が別に入ります。経費助成の限度額は1人1回30万円（中小企業・10時間以上100時間未満）です。</p>
+  </div>
+
   <div class="sim rv" id="sim">
    <div class="in">
     <h3>助成額の試算<small>数字を変えると、右の金額が変わります。入力した内容は送信されません。</small></h3>
@@ -798,18 +844,19 @@ footer nav{display:flex;flex-wrap:wrap;gap:4px 18px}
     </div>
     <div class="two">
      <div class="fld"><label for="sN">受講する人数</label><input id="sN" type="number" min="1" max="500" value="5" inputmode="numeric"></div>
-     <div class="fld"><label for="sSets">研修の回数 <small>（1回10時間）</small></label><select id="sSets"><option value="1">1回（10時間）</option><option value="2">2回（20時間）</option><option value="3" selected>3回（30時間）</option></select></div>
+     <div class="fld"><label for="sSets">研修の回数 <small>（1回10時間）</small></label><select id="sSets"><option value="1" selected>1回（10時間）</option><option value="2">2回（20時間）</option><option value="3">3回（30時間）</option></select></div>
     </div>
-    <div class="fld"><label for="sFee">研修費 <small>（1人・1回あたり・円）</small></label><input id="sFee" type="number" min="0" step="10000" value="100000" inputmode="numeric"></div>
-    <p class="src">研修費は仮の金額です。人数と内容を伺って、お見積りします。</p>
+    <div class="fld"><label for="sFee">研修費 <small>（1人・1回あたり・税込・円）</small></label><input id="sFee" type="number" min="0" step="10000" value="400000" inputmode="numeric"></div>
+    <p class="src">定価は、1人・1回（10時間）あたり40万円（税込）です。</p>
    </div>
    <div class="out">
-    <div class="row"><span>研修費の合計<small id="oFeeNote"></small></span><span class="num"><span id="oFee"></span><small>万円</small></span></div>
-    <div class="row"><span>経費助成の見込み<small id="oExpNote"></small></span><span class="num" style="color:var(--board)"><span id="oExp"></span><small>万円</small></span></div>
-    <div class="row"><span>賃金助成の見込み<small id="oWageNote"></small></span><span class="num" style="color:var(--board)"><span id="oWage"></span><small>万円</small></span></div>
-    <div class="viz" aria-hidden="true"><i class="a" id="vA"></i><i class="b" id="vB"></i></div>
-    <div class="vizlg"><span>経費助成</span><span>会社の負担</span></div>
-    <div class="row sum"><span>研修費の実質の負担<small>研修費の合計 − 経費助成。賃金助成は別に入ります</small></span><span class="num"><span id="oNet"></span><small>万円</small></span></div>
+    <div class="row"><span>研修費の合計（税込）<small id="oFeeNote"></small></span><span class="num"><span id="oFee"></span><small>万円</small></span></div>
+    <div class="row"><span>経費助成の見込み<small id="oExpNote"></small></span><span class="num" style="color:var(--board)">−<span id="oExp"></span><small>万円</small></span></div>
+    <div class="row"><span>消費税の控除分<small id="oTaxNote"></small></span><span class="num" style="color:var(--board)">−<span id="oTax"></span><small>万円</small></span></div>
+    <div class="viz" aria-hidden="true"><i class="a" id="vA"></i><i class="c" id="vC"></i><i class="b" id="vB"></i></div>
+    <div class="vizlg"><span>経費助成</span><span>消費税の控除分</span><span>実質の負担</span></div>
+    <div class="row sum"><span>研修費の実質の負担<small id="oNetNote"></small></span><span class="num"><span id="oNet"></span><small>万円</small></span></div>
+    <div class="row" style="border-top:1px dashed var(--line);border-bottom:0"><span>別に入る、賃金助成の見込み<small id="oWageNote"></small></span><span class="num" style="color:var(--board)">+<span id="oWage"></span><small>万円</small></span></div>
     <div class="eff">
      <h4>研修後の効果を、仮定を置いて計算すると</h4>
      <div class="two" style="margin-top:8px">
@@ -823,6 +870,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:4px 18px}
   </div>
   <ul class="notes">
    <li>試算は、通学制または同時双方向のオンラインで、所定労働時間内に受講した場合の目安です。経費助成は、1人1回あたりの限度額（中小企業30万円、大企業20万円）までで計算しています。</li>
+   <li>消費税の控除分は、研修費（税込）に含まれる消費税10%です。課税事業者で原則課税の場合の目安で、会社の状況によって変わります。顧問税理士にご確認ください。</li>
    <li>実際の支給額は、労働局の審査で決まります。</li>
   </ul>
  </div>
@@ -886,7 +934,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:4px 18px}
    <div class="mer"><span class="no">メリット 6</span>
     <svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="17" fill="none" stroke="#0F4C3F" stroke-width="2.5"/><path d="M15 14l7 9 7-9M22 23v10M16 25h12M16 30h12" fill="none" stroke="#CF3F1F" stroke-width="2.5" stroke-linecap="round"/></svg>
     <h3>費用を抑えて、人に投資できる</h3><p>研修費の75%（中小企業）に加え、研修時間の賃金も助成の対象。育成に力を入れる会社として、採用や定着の面でも伝えやすくなります。</p>
-    <div class="ex1">5人・3回・1回10万円なら、経費助成の見込みは112.5万円</div></div>
+    <div class="ex1">定価40万円の研修が、助成と消費税の控除で、1人あたり実質63,637円</div></div>
   </div>
   <p class="src">時間や金額の例は、仮定を置いた計算です。効果や支給を約束するものではありません。</p>
  </div>
@@ -954,14 +1002,107 @@ footer nav{display:flex;flex-wrap:wrap;gap:4px 18px}
  <div class="w">
   <div class="head rv"><span class="lab">よくあるご質問</span><h2><span class="nw">はじめての方から、</span><span class="nw">よくいただく質問です。</span></h2></div>
   <div class="faq">
-   <details open><summary>助成金は、必ず受け取れますか。</summary><div class="a">いいえ。助成の対象になるかは、計画届と支給申請の内容をもとに、労働局が判断します。当社は、公表されている要領に沿ってカリキュラムを組み、計画届の提出前に社会保険労務士の確認を受ける進め方をおすすめしています。</div></details>
-   <details><summary>研修費はいつ支払い、助成金はいつ入りますか。</summary><div class="a">研修費は、支給申請までに全額をお支払いいただきます。支給申請は、訓練終了日の翌日から2か月以内です。入金は労働局の審査のあとになり、時期は申請の状況によって変わります。資金繰りの計画には、後払いであることを入れておいてください。</div></details>
-   <details><summary>AIを使ったことがない社員でも、ついていけますか。</summary><div class="a">はい。初級1は、仕組みと情報の扱い方から始めます。受講する方の経験を事前に伺い、演習の難しさを調整します。</div></details>
-   <details><summary>どのAIツールを使いますか。</summary><div class="a">御社で使っている、または使う予定のツールに合わせます。研修は特定の製品の操作説明ではなく、業務で使うための手法として組み立てています（既存のアプリの操作方法を覚えるだけの訓練は、助成の対象外です）。</div></details>
-   <details><summary>オンラインやeラーニングでも受けられますか。</summary><div class="a">同時双方向のオンライン研修に対応します。eラーニングの場合は扱いが変わり、経費助成のみ（賃金助成なし）、経費助成の限度額は中小企業で15万円、受講回数は同じ人につき1年度1回までです。</div></details>
-   <details><summary>だれが対象になりますか。業務時間外でもよいですか。</summary><div class="a">対象は、雇用保険の適用事業所の事業主と、そこで働く雇用保険の被保険者です。賃金助成は、所定労働時間内に受講した時間が対象です。詳しい条件は、公式の資料でご確認ください。</div></details>
-   <details><summary>申請の手続きは、代わりにやってもらえますか。</summary><div class="a">申請書類の作成と提出は、社会保険労務士、または事業主ご本人が行います。当社は、研修の設計と実施、必要な書類の案内、期限と進み具合の管理をお手伝いし、提携する社会保険労務士に引き継ぎます。費用は個別にご案内します。</div></details>
-   <details><summary>この制度は、いつまで使えますか。</summary><div class="a">事業展開等リスキリング支援コースは、令和4年度から令和8年度までの期間限定の制度として設けられています。計画届は訓練開始日の1か月前までに必要なので、早めのご相談をおすすめします。今後の扱いは、厚生労働省の公式ページでご確認ください。</div></details>
+   <details open><summary>助成金は、必ず受け取れますか。</summary><div class="a">
+    <p><b>いいえ、必ず受け取れるとは限りません。</b>助成の対象になるかどうかは、計画届と支給申請の内容をもとに、労働局が審査して決めます。申し込めば自動的にもらえる制度ではありません。</p>
+    <p>受け取れなくなるのは、主に次のような場合です。</p>
+    <ul>
+     <li>計画届を、訓練開始日の1か月前までに提出していない。</li>
+     <li>計画届と違う内容・日程・受講者で研修を行った。</li>
+     <li>研修の内容が、受講する人の職務に直接関係していない。令和8年8月3日以降は、汎用的なAIの入門や、職種を問わない共通の内容は対象外です。</li>
+     <li>実訓練時間が10時間に満たない。昼食や移動の時間は数えません。</li>
+     <li>研修費を、支給申請までに全額支払っていない。</li>
+     <li>支給申請が、訓練終了日の翌日から2か月を過ぎた。</li>
+    </ul>
+    <p>当社は、この6つを避けるために、次の進め方をとっています。科目ごとに「その職種のどの業務に役立つか」を書いたカリキュラムを作ること。計画届を出す前に、社会保険労務士の確認を受けること。期限と必要な書類を、専用の画面で一緒に管理することです。</p>
+   </div></details>
+   <details><summary>研修費はいつ支払い、助成金はいつ入りますか。</summary><div class="a">
+    <p><b>研修費は先払い、助成金は後払いです。</b>研修費は、いったん全額をお支払いいただきます。助成金は、研修が終わり、支給申請をして、労働局の審査が済んだあとに入金されます。</p>
+    <p>順番は次のとおりです。</p>
+    <ol>
+     <li>計画届を提出する（訓練開始日の6か月前から1か月前まで）</li>
+     <li>研修を受ける（1回10時間）</li>
+     <li>研修費を全額支払う（支給申請まで）</li>
+     <li>支給申請をする（訓練終了日の翌日から2か月以内）</li>
+     <li>労働局が審査する</li>
+     <li>助成金が入金される</li>
+    </ol>
+    <p class="eg"><b>例：中小企業で、5人が1回（10時間）受講する場合</b><br>先に支払う研修費は、40万円 × 5人 = 200万円（税込）です。あとから入金される見込みは、経費助成150万円（30万円 × 5人）と、賃金助成5万円（1,000円 × 10時間 × 5人）で、合わせて155万円です。</p>
+    <p>入金の時期は、労働局の審査の状況によって変わり、当社からお約束はできません。資金繰りの計画では、研修費の全額をいったん手当てしておいてください。</p>
+   </div></details>
+   <details><summary>AIを使ったことがない社員でも、ついていけますか。</summary><div class="a">
+    <p><b>はい。初級1は、AIを使ったことがない方を前提に組んでいます。</b></p>
+    <ul>
+     <li>最初の1.5時間で、AIが答えを作る仕組み、誤った情報の見分け方、入力してよい情報の判断を学びます。操作の前に、安全に使うための土台をそろえます。</li>
+     <li>10時間のうち2.5時間は総合演習です。下書き・確認・修正までを一人ずつ行い、講師が添削します。聞いているだけの時間にはなりません。</li>
+     <li>題材は、その職種でいつも書いている書類です。営業なら提案書、経理なら月次の報告資料というように、知っている仕事から始めます。</li>
+     <li>受講する方の経験を事前に伺い、演習の難しさを調整します。</li>
+    </ul>
+    <p>日程も調整できます。10時間を、1日5時間 × 2日で行うことも、1日2時間 × 5日に分けることもできます。一度に詰め込むのが不安な場合は、短い時間に分ける組み方をおすすめします。</p>
+    <p>初級1のあとは、初級2（データと記録）、中級（業務の流れの自動化）へと、10時間ずつ段階を上げていきます。</p>
+   </div></details>
+   <details><summary>どのAIツールを使いますか。</summary><div class="a">
+    <p><b>御社で使っている、または使う予定の生成AIツールに合わせます。</b>特定の製品を前提にした研修ではありません。</p>
+    <p>理由は2つあります。</p>
+    <ul>
+     <li>既存のアプリの操作方法を覚えるだけの訓練は、助成の対象外とされているため。</li>
+     <li>ツールは入れ替わりますが、仕事での使い方は残るため。</li>
+    </ul>
+    <p>研修で身につけるのは、次のような「手法」です。どのツールでも使えます。</p>
+    <ul>
+     <li>目的・読み手・出力の形を指定する、指示文の設計</li>
+     <li>事実と数値を確かめる手順</li>
+     <li>集計結果の検算と、書類どうしの照合</li>
+     <li>AIに任せる部分と、人が確認する部分の切り分け</li>
+    </ul>
+    <p>まだツールを決めていない場合は、研修の前に、利用する環境と、情報の扱いのルールからご相談いただけます。</p>
+   </div></details>
+   <details><summary>オンラインやeラーニングでも受けられますか。</summary><div class="a">
+    <p><b>講師とその場でやり取りできる「同時双方向」のオンライン研修に対応します。</b>助成の扱いは、講師が来社する研修と同じです。録画を見る形のeラーニングは、扱いが変わります。</p>
+    <div class="scrollx">
+     <table class="otbl">
+      <thead><tr><th>受け方（中小企業の場合）</th><th>経費助成</th><th>賃金助成</th><th>経費助成の限度額（1人）</th><th>受講回数（1人・1年度）</th></tr></thead>
+      <tbody>
+       <tr><th>講師が来社（通学制）</th><td>75%</td><td>1時間1,000円</td><td>30万円</td><td>3回まで</td></tr>
+       <tr><th>同時双方向のオンライン</th><td>75%</td><td>1時間1,000円</td><td>30万円</td><td>3回まで</td></tr>
+       <tr><th>eラーニング</th><td>75%</td><td>なし</td><td>15万円</td><td>1回まで</td></tr>
+      </tbody>
+     </table>
+    </div>
+    <p>限度額は、訓練時間が10時間以上100時間未満の場合です。eラーニングの「1年度1回まで」は、令和8年8月3日以降に提出された計画届から適用されています。</p>
+    <p>当社の研修は、講師が添削する演習が中心です。このため、講師の来社、または同時双方向のオンラインで行います。拠点が分かれている会社でも、同じ日程で受講できます。</p>
+   </div></details>
+   <details><summary>だれが対象になりますか。業務時間外でもよいですか。</summary><div class="a">
+    <p><b>対象は、雇用保険の適用事業所の事業主と、そこで働く雇用保険の被保険者です。</b>雇用保険に入っていない方（事業主ご本人や、雇用保険に入っていない役員など）は、助成の対象になりません。</p>
+    <p>受講する人を選ぶときは、次の2点にご注意ください。</p>
+    <ul>
+     <li><b>研修の内容に合った職務の人を選ぶこと。</b>たとえば営業向けの研修は、営業の業務を担当している人が対象です。担当していない人が受けると、その人の分は対象外になります。</li>
+     <li><b>助成の対象は、同じ人につき1年度3回まで。</b>年度は4月1日から翌年3月31日までで、支給申請日を基準に数えます。</li>
+    </ul>
+    <p><b>業務時間外の受講について。</b>賃金助成（1時間1,000円）は、所定労働時間内に受講した時間だけが対象です。10時間すべてを所定労働時間内に受ければ、1人あたり10,000円になります。時間外や休日に受けた時間には、賃金助成は出ません。業務時間内に日程を組むことをおすすめします。</p>
+    <p>研修は、ふだんの仕事と区別して行う必要があります（OFF-JT）。営業中の職場ではなく、会議室などで行います。詳しい条件は、公式の資料でご確認ください。</p>
+   </div></details>
+   <details><summary>申請の手続きは、代わりにやってもらえますか。</summary><div class="a">
+    <p><b>申請書類の作成と提出は、社会保険労務士、または事業主ご本人が行います。</b>報酬を得てこの仕事を代行できるのは、法律で社会保険労務士に限られているためです。当社が申請を代行することはありません。</p>
+    <p>役割は、次の3つに分かれます。</p>
+    <ul>
+     <li><b>当社：</b>カリキュラムの作成、研修の実施、必要な書類のご案内、期限と進み具合の管理。</li>
+     <li><b>社会保険労務士：</b>計画届と支給申請の書類の作成・提出。当社が提携する社会保険労務士に引き継ぎます。顧問の社会保険労務士がいる場合は、その方にお願いすることもできます。</li>
+     <li><b>お客様：</b>社内の準備（職業能力開発推進者の選任、事業内職業能力開発計画の作成と周知）と、会社にしかない書類のご用意。出勤簿、賃金台帳、雇用契約書の写し、研修費の振込の記録などです。</li>
+    </ul>
+    <p>お客様の作業は、専用の画面に「いまやること」として順番に出ます。書類はスマートフォンで撮って送れます。計画届（訓練開始日の1か月前まで）と支給申請（訓練終了日の翌日から2か月以内）の期限も、同じ画面でお知らせします。</p>
+    <p>GビズIDなどのIDとパスワード、口座の情報は、当社ではお預かりしません。社会保険労務士の費用を含め、料金は個別にご案内します。</p>
+   </div></details>
+   <details><summary>この制度は、いつまで使えますか。</summary><div class="a">
+    <p><b>事業展開等リスキリング支援コースは、令和4年度から令和8年度までの期間限定の制度として設けられています。</b>令和8年度は、2027年3月31日までです。</p>
+    <p>年度の終わりが近づくと、いつまでの計画届や研修が対象になるかが大事になります。この点は、厚生労働省の公式ページ、または管轄の労働局で、必ず最新の内容をご確認ください。令和9年度以降の扱いも、公式の発表をご確認ください。</p>
+    <p>日程を考えるときの目安は、次のとおりです。</p>
+    <ul>
+     <li>計画届は、訓練開始日の6か月前から1か月前までに提出します。たとえば3月1日に研修を始めるなら、2月1日までの提出が必要です。</li>
+     <li>計画届の前に、カリキュラムの作成、社内の準備、社会保険労務士の確認があります。研修を始めたい日の2か月前までのご相談をおすすめします。</li>
+     <li>3回（30時間）を1年で受ける場合は、回ごとに計画と申請が必要です。早めに年間の予定を組むと、無理がありません。</li>
+    </ul>
+    <p>期限を1日でも過ぎると、その研修は助成の対象になりません。迷っている段階でも、まずは日程だけご相談ください。</p>
+   </div></details>
   </div>
  </div>
 </section>
@@ -1095,12 +1236,15 @@ var JOBS=[
  function calc(){
   var big=f('szL').checked,n=Math.max(1,Math.min(500,parseInt(f('sN').value,10)||1)),sets=+f('sSets').value,fee=Math.max(0,parseInt(f('sFee').value,10)||0);
   var rate=big?.6:.75,cap=big?200000:300000,wage=big?500:1000,hours=sets*10;
-  var per=Math.min(fee*rate,cap),total=fee*n*sets,exp=per*n*sets,wg=wage*hours*n,net=total-exp;
-  f('oFee').textContent=man(total);f('oFeeNote').textContent=n+'人 × '+sets+'回 × '+fee.toLocaleString('ja-JP')+'円';
-  f('oExp').textContent=man(exp);f('oExpNote').textContent='研修費の'+(rate*100)+'%'+(fee*rate>cap?'（1人1回 '+(cap/10000)+'万円が上限）':'');
-  f('oWage').textContent=man(wg);f('oWageNote').textContent=n+'人 × '+hours+'時間 × '+wage.toLocaleString('ja-JP')+'円';
-  f('oNet').textContent=man(net);
-  var pa=total?exp/total*100:0;f('vA').style.width=pa+'%';f('vB').style.width=(100-pa)+'%';
+  var yen=function(v){return Math.round(v).toLocaleString('ja-JP')},times=' × '+n+'人'+(sets>1?' × '+sets+'回':'');
+  var per=Math.floor(Math.min(fee*rate,cap)),taxPer=Math.floor(fee*10/110),netPer=Math.max(0,fee-per-taxPer);
+  var total=fee*n*sets,exp=per*n*sets,tax=Math.min(taxPer,fee-per)*n*sets,wg=wage*hours*n,net=netPer*n*sets;
+  f('oFee').textContent=man(total);f('oFeeNote').textContent=yen(fee)+'円'+times;
+  f('oExp').textContent=man(exp);f('oExpNote').textContent='研修費の'+(rate*100)+'%'+(fee*rate>cap?'（1人1回 '+(cap/10000)+'万円が上限）':'')+'。1人'+(sets>1?'1回':'')+'あたり '+yen(per)+'円';
+  f('oTax').textContent=man(tax);f('oTaxNote').textContent='研修費に含まれる消費税 '+yen(taxPer)+'円'+times+'。課税事業者・原則課税の場合';
+  f('oWage').textContent=man(wg);f('oWageNote').textContent=n+'人 × '+hours+'時間 × '+yen(wage)+'円。所定労働時間内の受講に限ります';
+  f('oNet').textContent=man(net);f('oNetNote').textContent=yen(netPer)+'円'+times+' = '+yen(net)+'円';
+  var pa=total?exp/total*100:0,pc=total?tax/total*100:0;f('vA').style.width=pa+'%';f('vC').style.width=pc+'%';f('vB').style.width=Math.max(0,100-pa-pc)+'%';
   var min=+f('sMin').value,pay=Math.max(0,parseInt(f('sPay').value,10)||0),hr=n*min/60*20*12;
   f('oHr').textContent=Math.round(hr).toLocaleString('ja-JP');f('oYen').textContent=man(hr*pay);
  }
