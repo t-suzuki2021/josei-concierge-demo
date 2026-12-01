@@ -383,7 +383,10 @@ img{display:block;max-width:100%;height:auto}
 .gift h4{font-size:16px;font-weight:900;margin:24px 0 10px;display:flex;align-items:center;gap:8px}
 .gift h4::before{content:"";width:14px;height:14px;background:var(--amber);border-radius:3px}
 .gpts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.gpts li{border:1px solid var(--line);border-radius:6px;padding:14px 16px;min-width:0}
+.gpts li{border:1px solid var(--line);border-radius:6px;padding:16px 16px 16px 14px;min-width:0;display:grid;grid-template-columns:56px minmax(0,1fr);column-gap:14px;align-content:start}
+.gpts li i{grid-row:1 / span 2;width:56px;height:56px;border-radius:12px;background:var(--tint);display:grid;place-items:center}
+.gpts li i svg{width:34px;height:34px;fill:none;stroke:#0F4C3F;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.gpts li b,.gpts li span{grid-column:2}
 .gpts b{display:block;font-size:15.5px;font-weight:900;line-height:1.5}
 .gpts span{display:block;font-size:13.5px;color:var(--muted);line-height:1.75;margin-top:4px}
 .gsv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:14px;background:var(--tint);border-radius:6px}
@@ -959,12 +962,12 @@ footer nav{display:flex;flex-wrap:wrap;gap:4px 18px}
 
     <h4>おすすめの理由</h4>
     <ul class="gpts">
-     <li><b>研修の内容を、あとから何度でも見直せる</b><span>対面の10時間で学んだことを、1講座10分弱の動画で復習できます。忘れかけたころに見直せるので、知識が定着します。</span></li>
-     <li><b>スマートフォンでも学べる</b><span>パソコンのほか、スマートフォンからも見られます。移動中や休憩時間など、空いた時間に少しずつ進められます。</span></li>
-     <li><b>生成AI以外の講座もそろっている</b><span>階層別・職種別の実践スキルから、全社で必要なコンプライアンス教育まで。研修のテーマの外まで学びを広げられます。</span></li>
-     <li><b>何から学ぶかは、AIが提案</b><span>会社の特徴やご要望に合わせて、AIが研修プランを提案します（AIコースマップ提案）。約1,000講座の中で迷いません。</span></li>
-     <li><b>進み具合と理解度が見える</b><span>管理画面とレポートで、受講の状況とテストの結果を確認できます。確認テストは自動で作成されます。</span></li>
-     <li><b>運用は、専任スタッフが支援</b><span>講座の選定、eラーニングの設定、受講をうながす連絡まで、当社のスタッフがお手伝いします。</span></li>
+     <li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M10.2 8.8v6.4l5.3-3.2z" fill="#CF3F1F" stroke="#CF3F1F"/></svg></i><b>研修の内容を、あとから何度でも見直せる</b><span>対面の10時間で学んだことを、1講座10分弱の動画で復習できます。忘れかけたころに見直せるので、知識が定着します。</span></li>
+     <li><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M10.5 18.8h3"/><path d="M10.3 7.3v5.4l4.4-2.7z" fill="#CF3F1F" stroke="#CF3F1F"/></svg></i><b>スマートフォンでも学べる</b><span>パソコンのほか、スマートフォンからも見られます。移動中や休憩時間など、空いた時間に少しずつ進められます。</span></li>
+     <li><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3.5" width="7.5" height="7.5" rx="1.6"/><rect x="13.5" y="3.5" width="7.5" height="7.5" rx="1.6" fill="#F2B735" stroke="#F2B735"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.6" fill="#CF3F1F" stroke="#CF3F1F"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.6"/></svg></i><b>生成AI以外の講座もそろっている</b><span>階層別・職種別の実践スキルから、全社で必要なコンプライアンス教育まで。研修のテーマの外まで学びを広げられます。</span></li>
+     <li><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="18.5" r="2.5"/><path d="M7.5 18.5h6a3.5 3.5 0 0 0 0-7h-3a3.5 3.5 0 0 1 0-7h5"/><circle cx="18" cy="4.5" r="2.5" fill="#CF3F1F" stroke="#CF3F1F"/><path d="M19.5 13l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z" fill="#F2B735" stroke="none"/></svg></i><b>何から学ぶかは、AIが提案</b><span>会社の特徴やご要望に合わせて、AIが研修プランを提案します（AIコースマップ提案）。約1,000講座の中で迷いません。</span></li>
+     <li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18"/><path d="M6 17.5v-5M11 17.5V8M16 17.5v-3" stroke-width="3"/><path d="M14.5 6.2l2.2 2.2 4.3-4.9" stroke="#CF3F1F" stroke-width="2.2"/></svg></i><b>進み具合と理解度が見える</b><span>管理画面とレポートで、受講の状況とテストの結果を確認できます。確認テストは自動で作成されます。</span></li>
+     <li><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="3.6"/><path d="M4.5 21.5c0-4 3.4-6.3 7.5-6.3s7.5 2.3 7.5 6.3"/><path d="M6.3 9.3V8a5.7 5.7 0 0 1 11.4 0v1.3" stroke="#CF3F1F"/><rect x="5" y="8.6" width="2.6" height="4.2" rx="1.3" fill="#CF3F1F" stroke="none"/><rect x="16.4" y="8.6" width="2.6" height="4.2" rx="1.3" fill="#CF3F1F" stroke="none"/><path d="M17.7 12.8v.4a2.2 2.2 0 0 1-2.2 2.2h-1.3" stroke="#CF3F1F"/></svg></i><b>運用は、専任スタッフが支援</b><span>講座の選定、eラーニングの設定、受講をうながす連絡まで、当社のスタッフがお手伝いします。</span></li>
     </ul>
 
     <h4>eラーニングを使った方の声</h4>
