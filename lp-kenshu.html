@@ -558,7 +558,8 @@ img{display:block;max-width:100%;height:auto}
 .cbox .fine{color:var(--chalk-2)}
 .clinks{display:grid;gap:6px;margin-top:18px;padding-top:16px;border-top:1.5px dashed rgba(191,212,203,.5);font-size:14px;font-weight:700}
 .clinks a{color:#fff;text-underline-offset:3px}
-@media (max-width:560px){.cks{grid-template-columns:minmax(0,1fr)}.cform{padding:22px 16px}.two.st{grid-template-columns:minmax(0,1fr);gap:0}}
+@media (max-width:560px){.cks{grid-template-columns:minmax(0,1fr)}.cform{padding:22px 16px}.two.stk{grid-template-columns:minmax(0,1fr);gap:0}}
+.dark .cform .src{color:var(--muted)}
 @media (max-width:860px){.contact{grid-template-columns:minmax(0,1fr)}}
 footer{background:var(--ink);color:#C9D4CE;font-size:12.5px;padding-block:26px;line-height:1.9}
 footer .w{display:flex;flex-wrap:wrap;gap:6px 22px;justify-content:space-between}
@@ -1312,15 +1313,15 @@ footer nav{display:flex;flex-wrap:wrap;gap:4px 18px}
   <div class="contact">
    <form class="cform rv" id="cForm" novalidate>
     <h3>お問い合わせフォーム<small>入力は2分ほどです。「必須」の項目だけでも送れます。</small></h3>
-    <div class="two st">
+    <div class="two stk">
      <div class="fld"><label for="cCo">会社名<span class="req">必須</span></label><input id="cCo" type="text" autocomplete="organization" required></div>
      <div class="fld"><label for="cName">お名前<span class="req">必須</span></label><input id="cName" type="text" autocomplete="name" required></div>
     </div>
-    <div class="two st">
+    <div class="two stk">
      <div class="fld"><label for="cMail">メールアドレス<span class="req">必須</span></label><input id="cMail" type="email" autocomplete="email" inputmode="email" required></div>
      <div class="fld"><label for="cTel">電話番号 <small>（任意）</small></label><input id="cTel" type="tel" autocomplete="tel" inputmode="tel"></div>
     </div>
-    <div class="two st">
+    <div class="two stk">
      <div class="fld"><label for="cInd">業種 <small>（任意）</small></label><select id="cInd"><option value="">選んでください</option><option>建設業</option><option>製造業</option><option>卸売・小売業</option><option>医療（病院・クリニック）</option><option>介護・福祉</option><option>運輸・物流</option><option>不動産業</option><option>飲食・宿泊業</option><option>情報通信業</option><option>士業・専門サービス</option><option>金融・保険</option><option>教育・学習支援</option><option>その他</option></select></div>
      <div class="fld"><label for="cNum">受講を考えている人数 <small>（任意）</small></label><select id="cNum"><option value="">選んでください</option><option>1〜4人</option><option>5〜9人</option><option>10〜19人</option><option>20人以上</option><option>まだ決まっていない</option></select></div>
     </div>
