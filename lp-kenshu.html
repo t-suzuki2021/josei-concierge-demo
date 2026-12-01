@@ -8,7 +8,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-lp-32.png">
 <link rel="icon" type="image/svg+xml" href="favicon-lp.svg">
 <link rel="apple-touch-icon" href="favicon-lp-180.png">
-<title>助成金で始めるAI・DX研修</title>
+<title>実践できる！ AI・DX研修2026</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Zen+Kurenaido&display=swap">
@@ -49,7 +49,10 @@ img{display:block;max-width:100%;height:auto}
 .brand i{flex:none;width:34px;height:34px;border-radius:8px;background:var(--board);display:grid;place-items:center}
 .brand i svg{width:20px;height:20px}
 .brand b{display:block;font-size:14px;font-weight:900;line-height:1.2;white-space:nowrap}
-.brand small{display:block;font-size:11px;color:var(--muted);line-height:1.3;white-space:nowrap}
+.brand small{display:block;font-size:12px;font-weight:700;color:var(--board);line-height:1.35;white-space:nowrap}
+.perk{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin-top:18px;padding:7px 14px 7px 8px;border:1.5px dashed var(--marker);border-radius:6px;color:#fff;font-weight:700;font-size:14.5px;line-height:1.5;text-decoration:none}
+.perk b{background:var(--marker);color:var(--ink);font-size:12px;font-weight:900;padding:1px 10px;border-radius:3px;white-space:nowrap}
+.perk:hover{background:rgba(255,255,255,.08)}
 .top nav{display:flex;gap:18px;margin-left:auto;font-size:13.5px;font-weight:700}
 .top nav a{text-decoration:none;padding:6px 0;border-bottom:2px solid transparent}
 .top nav a:hover{border-color:var(--red)}
@@ -348,6 +351,42 @@ img{display:block;max-width:100%;height:auto}
 .taxnote b.t{font-size:12px;background:var(--ink);color:#fff;border-radius:3px;padding:1px 9px;white-space:nowrap;margin-top:3px}
 @media (max-width:900px){.perflow{grid-template-columns:minmax(0,1fr)}.pf{flex-direction:row;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 12px}.pf em{flex-basis:100%}.pf:not(:last-child)::after{right:auto;left:50%;top:auto;bottom:-9px;transform:translateX(-50%) rotate(135deg)}}
 
+/* 受講特典（eラーニング） */
+.gift{margin-top:26px;border:2px solid var(--board);border-radius:8px;overflow:hidden;background:var(--card)}
+.gift-h{background:var(--board);color:var(--chalk);padding:26px 26px 24px;position:relative}
+.gift-h .rb{display:inline-block;background:var(--marker);color:var(--ink);font-size:13px;font-weight:900;padding:2px 16px;transform:rotate(-2deg)}
+.gift-h h3{font-size:clamp(21px,2.7vw,31px);font-weight:900;line-height:1.5;margin-top:12px}
+.gift-h h3 em{font-style:normal;color:var(--marker)}
+.gift-h p{margin-top:10px;font-size:15px;color:#DDE7E0;max-width:46em}
+.gift-b{padding:24px 26px 26px}
+.gnum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.gnum div{padding:14px 16px;border-left:1px solid var(--line);min-width:0;background:#F7FAF8}
+.gnum div:first-child{border-left:0;background:#FFF4EE}
+.gnum dt{font-size:12.5px;font-weight:900;color:var(--muted)}
+.gnum dd{font-weight:900;font-size:16px;line-height:1.2;margin-top:2px;white-space:nowrap}
+.gnum dd b{font-size:46px;line-height:1;color:var(--board)}
+.gnum div:first-child dd b{color:var(--red)}
+.gshots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:20px}
+.gshots figure{min-width:0}
+.gshots .fr{border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff;aspect-ratio:16/9;box-shadow:0 6px 14px rgba(21,35,30,.08)}
+.gshots img{width:100%;height:100%;object-fit:cover;object-position:left top}
+.gshots figcaption{font-size:12.5px;font-weight:700;line-height:1.55;margin-top:6px}
+.gshots figcaption small{display:block;font-weight:500;color:var(--muted)}
+.gift h4{font-size:16px;font-weight:900;margin:24px 0 10px;display:flex;align-items:center;gap:8px}
+.gift h4::before{content:"";width:14px;height:14px;background:var(--amber);border-radius:3px}
+.gpts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.gpts li{border:1px solid var(--line);border-radius:6px;padding:14px 16px;min-width:0}
+.gpts b{display:block;font-size:15.5px;font-weight:900;line-height:1.5}
+.gpts span{display:block;font-size:13.5px;color:var(--muted);line-height:1.75;margin-top:4px}
+.gsv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:14px;background:var(--tint);border-radius:6px}
+.gsv div{padding:14px 16px;border-left:1px dashed var(--board-l);min-width:0}
+.gsv div:first-child{border-left:0}
+.gsv b{font-size:40px;line-height:1;color:var(--board)}
+.gsv b small{font-size:18px}
+.gsv span{display:block;font-size:13px;font-weight:700;margin-top:2px}
+@media (max-width:900px){.gnum,.gshots{grid-template-columns:repeat(2,minmax(0,1fr))}.gnum div:nth-child(3){border-left:0}.gnum div:nth-child(n+3){border-top:1px solid var(--line)}.gpts{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){.gsv{grid-template-columns:minmax(0,1fr)}.gsv div{border-left:0;border-top:1px dashed var(--board-l)}.gsv div:first-child{border-top:0}.gift-h,.gift-b{padding-inline:18px}.gnum dd b{font-size:38px}}
+
 /* 試算 */
 .sim{margin-top:26px;display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);background:var(--card);border:2px solid var(--ink);border-radius:8px;overflow:hidden}
 .sim>div{padding:26px;min-width:0}
@@ -504,9 +543,9 @@ footer nav{display:flex;flex-wrap:wrap;gap:4px 18px}
 
 <header class="top">
  <div class="w top-in">
-  <a class="brand" href="#top" aria-label="スマートコンテンツ AI・DX研修">
+  <a class="brand" href="#top" aria-label="スマートコンテンツ 実践できる！ AI・DX研修2026">
    <i><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 15l4.5-5 3.5 3L17 5" fill="none" stroke="#FFE55E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="17" cy="5" r="1.8" fill="#fff"/></svg></i>
-   <span><b>スマートコンテンツ</b><small>助成金を活用したAI・DX研修</small></span>
+   <span><b>スマートコンテンツ</b><small>実践できる！ AI・DX研修2026</small></span>
   </a>
   <nav aria-label="ページ内">
    <a href="#why">なぜ今</a><a href="#jobs">職種別の内容</a><a href="#screens">研修の画面</a><a href="#josei">助成金</a><a href="#flow">進め方</a><a href="#faq">質問</a>
@@ -534,6 +573,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:4px 18px}
     <a class="btn" href="https://t-suzuki2021.github.io/josei-concierge-demo/lp.html#plan" target="_blank" rel="noopener">無料で研修プランを作る<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9h10M10 5l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     <a class="btn ghost" href="#sim">助成額を試算する</a>
    </div>
+   <a class="perk" href="#tokuten"><b>受講特典</b>約1,000講座のeラーニングを、1年間 無償でお付けします</a>
    <p class="fine">※助成率・助成額は厚生労働省の公表資料によります（<a href="#refs" style="color:#fff">参照資料</a>）。助成の対象になるかは、計画届の内容をもとに労働局が判断します。</p>
   </div>
 
@@ -771,7 +811,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:4px 18px}
   </div>
   <div class="points">
    <div class="pt rv"><b>1日2〜8時間で調整</b><span>10時間を、1日5時間×2日、1日2時間×5日など、業務に合わせて組めます。</span></div>
-   <div class="pt rv"><b>講師が来社、またはオンライン</b><span>会議室など、業務と区別できる場所で行います。同時双方向のオンラインにも対応します。</span></div>
+   <div class="pt rv"><b>対面（オフライン）が基本</b><span>講師と同じ場所で、手を動かして学びます。会場は、当社の新大久保支社（東京都新宿区）です。</span></div>
    <div class="pt rv"><b>3つのテーマから選べる</b><span>生成AI活用のほか、セキュリティ対策、宣伝マーケティング・顧客管理があります。</span></div>
    <div class="pt rv"><b>過去の研修と重ならない</b><span>これまでに実施した研修を伺い、内容が重ならないように組み立てます。</span></div>
   </div>
@@ -824,7 +864,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:4px 18px}
   </div>
 
   <div class="per rv" id="price">
-   <h3>1人あたりの費用<small>中小企業が、1回10時間の研修を、通学制または同時双方向のオンラインで受ける場合</small></h3>
+   <h3>1人あたりの費用<small>中小企業が、1回10時間の対面研修（通学制）を受ける場合</small></h3>
    <div class="perflow">
     <div class="pf"><span>研修費（定価・税込）</span><b class="num">400,000<small>円</small></b><em>1人・1回10時間</em></div>
     <div class="pf minus"><span>経費助成（75%）</span><b class="num">−300,000<small>円</small></b><em>国から、あとで入金</em></div>
@@ -834,6 +874,52 @@ footer nav{display:flex;flex-wrap:wrap;gap:4px 18px}
    </div>
    <div class="taxnote"><b class="t">消費税の控除分とは</b><span>研修費40万円（税込）には、消費税36,363円が含まれています。消費税を納めている会社（課税事業者で、原則課税の場合）は、この分を、納める消費税から差し引けます（仕入税額控除）。免税事業者や簡易課税の会社には当てはまりません。税務の扱いは、顧問税理士にご確認ください。</span></div>
    <p class="src">このほかに、賃金助成として1人あたり10,000円（10時間 × 1,000円）が別に入ります。経費助成の限度額は1人1回30万円（中小企業・10時間以上100時間未満）です。</p>
+  </div>
+
+  <div class="gift rv" id="tokuten">
+   <div class="gift-h">
+    <span class="rb">受講特典</span>
+    <h3><span class="nw">対面研修を受けた方に、</span><span class="nw">約1,000講座のeラーニングを</span><span class="nw"><em>1年間、無償で。</em></span></h3>
+    <p>当社の研修は、講師と同じ場所で学ぶ対面（オフライン）が基本です。受講した方には、研修のあとも学び続けられるeラーニングを、追加の費用なしでお付けします。10時間で終わりにしない。それが、当社で受講するいちばんの利点です。</p>
+   </div>
+   <div class="gift-b">
+    <dl class="gnum">
+     <div><dt>追加の費用</dt><dd><b class="num">0</b>円</dd></div>
+     <div><dt>使える期間</dt><dd><b class="num">1</b>年間</dd></div>
+     <div><dt>講座の数</dt><dd>約<b class="num">1,000</b>講座</dd></div>
+     <div><dt>1講座の長さ</dt><dd><b class="num">10</b>分弱</dd></div>
+    </dl>
+    <div class="gshots">
+     <figure><div class="fr"><img src="docs/img/el-lesson.png" alt="動画の講座の画面。生成AIの画面を見せながら、顧客向けのメールの作成を練習する場面" loading="lazy" width="634" height="348"></div><figcaption>動画の講座<small>顧客向けメールの作成を、実際の操作を見ながら</small></figcaption></figure>
+     <figure><div class="fr"><img src="docs/img/el-lesson2.png" alt="動画の講座の画面。表のデータを生成AIに渡して活用する手順を説明する場面" loading="lazy" width="580" height="346"></div><figcaption>動画の講座<small>表のデータを生成AIで活用する手順</small></figcaption></figure>
+     <figure><div class="fr"><img src="docs/img/el-dash.png" alt="学習の記録の画面。完了した授業の数、合計の学習時間、講座の完了率が表示されている" loading="lazy" width="1184" height="354"></div><figcaption>学習の記録<small>完了した授業、学習時間、講座の完了率</small></figcaption></figure>
+     <figure><div class="fr"><img src="docs/img/el-test.png" alt="確認テストの画面。生成AIの仕組みについての○×問題" loading="lazy" width="1184" height="452"></div><figcaption>確認テスト<small>学んだ内容を、その場で確かめる</small></figcaption></figure>
+    </div>
+    <p class="figcap">eラーニングの実際の画面です。表示されている名前は見本です。</p>
+
+    <h4>おすすめの理由</h4>
+    <ul class="gpts">
+     <li><b>研修の内容を、あとから何度でも見直せる</b><span>対面の10時間で学んだことを、1講座10分弱の動画で復習できます。忘れかけたころに見直せるので、知識が定着します。</span></li>
+     <li><b>スマートフォンでも学べる</b><span>パソコンのほか、スマートフォンからも見られます。移動中や休憩時間など、空いた時間に少しずつ進められます。</span></li>
+     <li><b>生成AI以外の講座もそろっている</b><span>階層別・職種別の実践スキルから、全社で必要なコンプライアンス教育まで。研修のテーマの外まで学びを広げられます。</span></li>
+     <li><b>何から学ぶかは、AIが提案</b><span>会社の特徴やご要望に合わせて、AIが研修プランを提案します（AIコースマップ提案）。約1,000講座の中で迷いません。</span></li>
+     <li><b>進み具合と理解度が見える</b><span>管理画面とレポートで、受講の状況とテストの結果を確認できます。確認テストは自動で作成されます。</span></li>
+     <li><b>運用は、専任スタッフが支援</b><span>講座の選定、eラーニングの設定、受講をうながす連絡まで、当社のスタッフがお手伝いします。</span></li>
+    </ul>
+
+    <h4>eラーニングを使った方の声</h4>
+    <div class="gsv">
+     <div><b class="num">98.9<small>%</small></b><span>今後も使い続けたい</span></div>
+     <div><b class="num">97.7<small>%</small></b><span>学習を続けやすかった</span></div>
+     <div><b class="num">94.5<small>%</small></b><span>学びを実務で活かせそう</span></div>
+    </div>
+    <p class="src">出典：当社eラーニングの紹介ページに掲載している受講者アンケートの結果。</p>
+    <a class="btn line" style="margin-top:16px" href="https://e-learning.smartcontents.co.jp/" target="_blank" rel="noopener">eラーニングの詳細を見る</a>
+    <ul class="notes">
+     <li>eラーニングは、対面研修を受講した方への特典です。利用できる期間は1年間です。</li>
+     <li>助成金の計算の対象になる研修は、対面の10時間です。eラーニングの視聴は、訓練時間に数えません。</li>
+    </ul>
+   </div>
   </div>
 
   <div class="sim rv" id="sim">
@@ -869,7 +955,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:4px 18px}
    </div>
   </div>
   <ul class="notes">
-   <li>試算は、通学制または同時双方向のオンラインで、所定労働時間内に受講した場合の目安です。経費助成は、1人1回あたりの限度額（中小企業30万円、大企業20万円）までで計算しています。</li>
+   <li>試算は、対面の研修（通学制）を、所定労働時間内に受講した場合の目安です。経費助成は、1人1回あたりの限度額（中小企業30万円、大企業20万円）までで計算しています。</li>
    <li>消費税の控除分は、研修費（税込）に含まれる消費税10%です。課税事業者で原則課税の場合の目安で、会社の状況によって変わります。顧問税理士にご確認ください。</li>
    <li>実際の支給額は、労働局の審査で決まります。</li>
   </ul>
@@ -1057,19 +1143,19 @@ footer nav{display:flex;flex-wrap:wrap;gap:4px 18px}
     <p>まだツールを決めていない場合は、研修の前に、利用する環境と、情報の扱いのルールからご相談いただけます。</p>
    </div></details>
    <details><summary>オンラインやeラーニングでも受けられますか。</summary><div class="a">
-    <p><b>講師とその場でやり取りできる「同時双方向」のオンライン研修に対応します。</b>助成の扱いは、講師が来社する研修と同じです。録画を見る形のeラーニングは、扱いが変わります。</p>
+    <p><b>当社の研修は、対面（オフライン）が基本です。</b>講師が一人ずつ添削する演習が中心のため、同じ場所で行います。オンラインをご希望の場合は、講師とその場でやり取りできる「同時双方向」の形をご相談ください。助成の扱いは、受け方によって次のように変わります。</p>
     <div class="scrollx">
      <table class="otbl">
       <thead><tr><th>受け方（中小企業の場合）</th><th>経費助成</th><th>賃金助成</th><th>経費助成の限度額（1人）</th><th>受講回数（1人・1年度）</th></tr></thead>
       <tbody>
-       <tr><th>講師が来社（通学制）</th><td>75%</td><td>1時間1,000円</td><td>30万円</td><td>3回まで</td></tr>
+       <tr class="me"><th>対面（通学制）</th><td>75%</td><td>1時間1,000円</td><td>30万円</td><td>3回まで</td></tr>
        <tr><th>同時双方向のオンライン</th><td>75%</td><td>1時間1,000円</td><td>30万円</td><td>3回まで</td></tr>
        <tr><th>eラーニング</th><td>75%</td><td>なし</td><td>15万円</td><td>1回まで</td></tr>
       </tbody>
      </table>
     </div>
     <p>限度額は、訓練時間が10時間以上100時間未満の場合です。eラーニングの「1年度1回まで」は、令和8年8月3日以降に提出された計画届から適用されています。</p>
-    <p>当社の研修は、講師が添削する演習が中心です。このため、講師の来社、または同時双方向のオンラインで行います。拠点が分かれている会社でも、同じ日程で受講できます。</p>
+    <p>なお、対面研修を受講した方にお付けするeラーニング（約1,000講座・1年間・無償）は、受講後の復習のための特典です。上の表の「eラーニングによる訓練」とは別のもので、助成の計算には入りません。</p>
    </div></details>
    <details><summary>だれが対象になりますか。業務時間外でもよいですか。</summary><div class="a">
     <p><b>対象は、雇用保険の適用事業所の事業主と、そこで働く雇用保険の被保険者です。</b>雇用保険に入っていない方（事業主ご本人や、雇用保険に入っていない役員など）は、助成の対象になりません。</p>
@@ -1091,6 +1177,17 @@ footer nav{display:flex;flex-wrap:wrap;gap:4px 18px}
     </ul>
     <p>お客様の作業は、専用の画面に「いまやること」として順番に出ます。書類はスマートフォンで撮って送れます。計画届（訓練開始日の1か月前まで）と支給申請（訓練終了日の翌日から2か月以内）の期限も、同じ画面でお知らせします。</p>
     <p>GビズIDなどのIDとパスワード、口座の情報は、当社ではお預かりしません。社会保険労務士の費用を含め、料金は個別にご案内します。</p>
+   </div></details>
+   <details><summary>受講特典のeラーニングは、どんな内容ですか。</summary><div class="a">
+    <p><b>対面研修を受講した方が、約1,000講座のeラーニングを、1年間、無償で使える特典です。</b>追加の費用はかかりません。</p>
+    <ul>
+     <li><b>1講座は10分弱。</b>パソコンでもスマートフォンでも見られるので、空いた時間に少しずつ進められます。</li>
+     <li><b>内容は生成AIだけではありません。</b>階層別・職種別の実践スキルや、全社で必要なコンプライアンス教育の講座もあります。</li>
+     <li><b>学ぶ順番はAIが提案します。</b>会社の特徴やご要望に合わせた研修プランが出ます。</li>
+     <li><b>進み具合が見えます。</b>管理画面とレポートで、受講の状況と確認テストの結果を確かめられます。</li>
+    </ul>
+    <p>使い方の例を挙げます。対面の10時間で提案書の下書きの作り方を学んだあと、関連する講座を1日1本（10分弱）ずつ見る。これを週5日続けると、1か月で約20本、時間にして3時間ほどの復習になります。</p>
+    <p>助成金の計算の対象になる研修は、対面の10時間です。eラーニングの視聴は、訓練時間に数えません。内容の詳細は、<a href="https://e-learning.smartcontents.co.jp/" target="_blank" rel="noopener">eラーニングの紹介ページ</a>をご覧ください。</p>
    </div></details>
    <details><summary>この制度は、いつまで使えますか。</summary><div class="a">
     <p><b>事業展開等リスキリング支援コースは、令和4年度から令和8年度までの期間限定の制度として設けられています。</b>令和8年度は、2027年3月31日までです。</p>
@@ -1140,7 +1237,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:4px 18px}
 
 <footer>
  <div class="w">
-  <span>株式会社スマートコンテンツ ｜ 人材開発支援助成金（事業展開等リスキリング支援コース）を活用したAI・DX研修</span>
+  <span>株式会社スマートコンテンツ ｜ 実践できる！ AI・DX研修2026（人材開発支援助成金・事業展開等リスキリング支援コースを活用）</span>
   <nav aria-label="フッター">
    <a href="https://t-suzuki2021.github.io/josei-concierge-demo/docs/tokushoho.html" target="_blank" rel="noopener">特定商取引法に基づく表記</a>
    <a href="https://smartcontents.co.jp/privacy/" target="_blank" rel="noopener">プライバシーポリシー</a>
