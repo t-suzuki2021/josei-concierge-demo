@@ -523,16 +523,42 @@ img{display:block;max-width:100%;height:auto}
 @media (max-width:760px){.refs{grid-template-columns:minmax(0,1fr)}}
 
 /* 問い合わせ */
-.contact{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:36px;align-items:center}
-.contact h2{font-size:clamp(25px,3.4vw,40px);font-weight:900;line-height:1.45}
-.contact h2 em{font-style:normal;color:var(--marker)}
-.contact p{margin-top:14px;color:#DDE7E0}
-.cbox{background:var(--chalk);color:var(--ink);border-radius:8px;padding:26px}
-.cbox dt{font-size:12.5px;font-weight:900;color:var(--muted)}
-.cbox dd{font-family:var(--num);font-size:38px;font-weight:700;line-height:1.15;margin-bottom:12px;user-select:all;overflow-wrap:anywhere}
-.cbox dd.mail{font-size:25px}
-.cbox .btn{width:100%;margin-top:6px}
-.cbox .fine{color:var(--muted)}
+.contact{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:26px;align-items:start}
+#contact .head h2 em{font-style:normal;color:var(--marker)}
+.cform{background:var(--chalk);color:var(--ink);border-radius:8px;padding:26px}
+.cform h3{font-size:20px;font-weight:900;line-height:1.5}
+.cform h3 small{display:block;font-size:12.5px;font-weight:500;color:var(--muted)}
+.req{display:inline-block;font-size:10.5px;font-weight:900;color:#fff;background:var(--red);border-radius:3px;padding:0 6px;margin-left:6px;vertical-align:1px;line-height:1.7}
+.cform input[type=text],.cform input[type=email],.cform input[type=tel],.cform select,.cform textarea{width:100%;font:500 16px/1.5 var(--jp);padding:10px 12px;border:1.5px solid #A9B8B1;border-radius:6px;background:#fff;color:var(--ink)}
+.cform textarea{min-height:110px;resize:vertical;display:block}
+.cform .bad{border-color:var(--red);background:#FFF4EE}
+.cks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px}
+.cks label{display:flex;gap:8px;align-items:flex-start;font-size:14.5px;font-weight:500;margin:0;cursor:pointer;line-height:1.6}
+.cks input,.agree input{margin:.3em 0 0;width:18px;height:18px;accent-color:var(--board);flex:none}
+.agree{display:flex;gap:8px;align-items:flex-start;font-size:14px;margin-top:18px;line-height:1.7;cursor:pointer}
+.agree a{color:var(--board);font-weight:700}
+.cerr{color:var(--red-d);font-size:14px;font-weight:700;margin-top:12px;line-height:1.7}
+.cform .btn{width:100%;margin-top:14px;border:0;cursor:pointer;font-family:var(--jp)}
+.cdone{margin-top:20px;border:2px solid var(--board);border-radius:8px;padding:18px;background:#fff}
+.cdone h4{font-size:17px;font-weight:900;line-height:1.5}
+.cdone p{font-size:14px;line-height:1.8;margin-top:4px}
+.cdone textarea{font-size:13px;line-height:1.7;min-height:190px;background:#F7FAF8;margin-top:10px}
+.cdone .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.cdone .acts .btn{flex:1 1 200px;margin-top:0;width:auto}
+.cdone .acts .btn.line{box-shadow:inset 0 0 0 2px var(--board);background:#fff;color:var(--board)}
+.cbox{background:var(--board-d);border:1.5px solid rgba(191,212,203,.6);color:var(--chalk);border-radius:8px;padding:24px}
+.cbox .org{font-weight:900;font-size:18px;line-height:1.6;color:#fff}
+.cbox .org small{display:block;font-size:14.5px;font-weight:700;color:var(--chalk-2)}
+.cbox dl{margin-top:18px;display:grid;gap:16px}
+.cbox dt{font-size:13px;font-weight:900;color:var(--chalk-2);display:flex;align-items:center;gap:8px}
+.cbox dt em{font-style:normal;font-size:11px;background:var(--marker);color:var(--ink);padding:0 8px;border-radius:3px}
+.cbox dd{font-family:var(--num);font-size:27px;font-weight:700;line-height:1.3;user-select:all;overflow-wrap:anywhere;color:#fff;margin-top:2px}
+.cbox dd small{display:inline-block;font-family:var(--jp);font-size:12.5px;font-weight:500;color:var(--chalk-2);margin-left:8px;white-space:nowrap;user-select:none}
+.cbox .btn{width:100%;margin-top:16px;min-height:46px;font-size:14.5px;border:0;cursor:pointer;font-family:var(--jp)}
+.cbox .fine{color:var(--chalk-2)}
+.clinks{display:grid;gap:6px;margin-top:18px;padding-top:16px;border-top:1.5px dashed rgba(191,212,203,.5);font-size:14px;font-weight:700}
+.clinks a{color:#fff;text-underline-offset:3px}
+@media (max-width:560px){.cks{grid-template-columns:minmax(0,1fr)}.cform{padding:22px 16px}.two.st{grid-template-columns:minmax(0,1fr);gap:0}}
 @media (max-width:860px){.contact{grid-template-columns:minmax(0,1fr)}}
 footer{background:var(--ink);color:#C9D4CE;font-size:12.5px;padding-block:26px;line-height:1.9}
 footer .w{display:flex;flex-wrap:wrap;gap:6px 22px;justify-content:space-between}
@@ -1277,22 +1303,64 @@ footer nav{display:flex;flex-wrap:wrap;gap:4px 18px}
 
 <!-- 問い合わせ -->
 <section class="sec dark" id="contact">
- <div class="w contact">
-  <div class="rv">
-   <h2>まずは、御社の職種に合わせた<br><em>研修プランと助成の見込み</em>を<br>無料でお出しします。</h2>
-   <p>業種・職種と、困っている業務をお聞かせください。3回分のカリキュラム案、日程の目安、助成額の見込みをまとめてお渡しします。</p>
-   <div class="cta-row">
-    <a class="btn" href="https://t-suzuki2021.github.io/josei-concierge-demo/lp.html#plan" target="_blank" rel="noopener">研修プランを自分で作ってみる</a>
-    <a class="btn ghost" href="https://t-suzuki2021.github.io/josei-concierge-demo/lp.html#menu" target="_blank" rel="noopener">業種・職種別メニューを見る</a>
-   </div>
+ <div class="w">
+  <div class="head rv">
+   <span class="lab">お問い合わせ</span>
+   <h2><span class="nw">まずは、御社の職種に合わせた</span><span class="nw"><em>研修プランと助成の見込み</em>を</span><span class="nw">無料でお出しします。</span></h2>
+   <p>業種・職種と、困っている業務をお聞かせください。カリキュラム案、日程の目安、助成額の見込みをまとめてお渡しします。</p>
   </div>
-  <div class="cbox rv">
-   <dl>
-    <dt>お電話でのご相談</dt><dd>03-6908-9425</dd>
-    <dt>メールでのご相談</dt><dd class="mail">info@smartcontents.co.jp</dd>
-   </dl>
-   <button class="btn" type="button" id="copyMail">メールアドレスをコピーする</button>
-   <p class="fine" id="copyMsg" aria-live="polite">「AI・DX研修の件」とお伝えください。</p>
+  <div class="contact">
+   <form class="cform rv" id="cForm" novalidate>
+    <h3>お問い合わせフォーム<small>入力は2分ほどです。「必須」の項目だけでも送れます。</small></h3>
+    <div class="two st">
+     <div class="fld"><label for="cCo">会社名<span class="req">必須</span></label><input id="cCo" type="text" autocomplete="organization" required></div>
+     <div class="fld"><label for="cName">お名前<span class="req">必須</span></label><input id="cName" type="text" autocomplete="name" required></div>
+    </div>
+    <div class="two st">
+     <div class="fld"><label for="cMail">メールアドレス<span class="req">必須</span></label><input id="cMail" type="email" autocomplete="email" inputmode="email" required></div>
+     <div class="fld"><label for="cTel">電話番号 <small>（任意）</small></label><input id="cTel" type="tel" autocomplete="tel" inputmode="tel"></div>
+    </div>
+    <div class="two st">
+     <div class="fld"><label for="cInd">業種 <small>（任意）</small></label><select id="cInd"><option value="">選んでください</option><option>建設業</option><option>製造業</option><option>卸売・小売業</option><option>医療（病院・クリニック）</option><option>介護・福祉</option><option>運輸・物流</option><option>不動産業</option><option>飲食・宿泊業</option><option>情報通信業</option><option>士業・専門サービス</option><option>金融・保険</option><option>教育・学習支援</option><option>その他</option></select></div>
+     <div class="fld"><label for="cNum">受講を考えている人数 <small>（任意）</small></label><select id="cNum"><option value="">選んでください</option><option>1〜4人</option><option>5〜9人</option><option>10〜19人</option><option>20人以上</option><option>まだ決まっていない</option></select></div>
+    </div>
+    <div class="fld"><label for="cWhen">研修を始めたい時期 <small>（任意）</small></label><select id="cWhen"><option value="">選んでください</option><option>2〜3か月後</option><option>4〜6か月後</option><option>半年より先</option><option>まだ決まっていない</option></select></div>
+    <div class="fld"><span class="lb">ご相談の内容<span class="req">必須</span> <small style="font-weight:500;color:var(--muted)">（いくつでも）</small></span>
+     <div class="cks" id="cTopics">
+      <label><input type="checkbox" id="cT1" value="研修プランと見積りがほしい">研修プランと見積りがほしい</label>
+      <label><input type="checkbox" id="cT2" value="助成金の対象になるか知りたい">助成金の対象になるか知りたい</label>
+      <label><input type="checkbox" id="cT3" value="研修の内容をくわしく聞きたい">研修の内容をくわしく聞きたい</label>
+      <label><input type="checkbox" id="cT4" value="eラーニングの特典について知りたい">eラーニングの特典について知りたい</label>
+      <label><input type="checkbox" id="cT5" value="手続きの進め方を相談したい">手続きの進め方を相談したい</label>
+      <label><input type="checkbox" id="cT6" value="その他">その他</label>
+     </div>
+    </div>
+    <div class="fld"><label for="cMsg">くわしい内容 <small>（任意）</small></label><textarea id="cMsg" placeholder="例：営業と経理の計8人に受けさせたい。見積書の作成に時間がかかっている。"></textarea></div>
+    <label class="agree" for="cAgree"><input type="checkbox" id="cAgree" required><span><a href="https://smartcontents.co.jp/privacy/" target="_blank" rel="noopener">プライバシーポリシー</a>に同意します。<span class="req">必須</span></span></label>
+    <p class="cerr" id="cErr" role="alert" hidden></p>
+    <button class="btn" type="submit">入力した内容を確認する</button>
+    <div class="cdone" id="cDone" hidden>
+     <h4>内容を確かめて、メールでお送りください</h4>
+     <p>「メールで送る」を押すと、メールの作成画面が開きます。宛先・件名・本文は入力済みです。そのまま送信してください。</p>
+     <textarea id="cOut" readonly aria-label="お問い合わせの内容"></textarea>
+     <div class="acts"><a class="btn" id="cSend" href="mailto:hojokin@smartcontents.co.jp">メールで送る</a><button class="btn line" type="button" id="cCopy">内容をコピーする</button></div>
+     <p class="src" id="cNote" aria-live="polite">メールの作成画面が開かない場合は、「内容をコピーする」を押し、hojokin@smartcontents.co.jp あてのメールに貼り付けてお送りください。</p>
+    </div>
+    <p class="src">お問い合わせは、研修事業部（hojokin@smartcontents.co.jp）に届きます。入力した内容は、メールを送るまで、どこにも送信されません。</p>
+   </form>
+   <aside class="cbox rv">
+    <p class="org">株式会社スマートコンテンツ<small>研修事業部　担当：辻・榊間</small></p>
+    <dl>
+     <div><dt>メールでのご相談<em>おすすめ</em></dt><dd class="mail">hojokin@smartcontents.co.jp</dd></div>
+     <div><dt>お電話でのご相談</dt><dd>03-6908-9425<small>（平日：10時～19時）</small></dd></div>
+    </dl>
+    <button class="btn" type="button" id="copyMail">メールアドレスをコピーする</button>
+    <p class="fine" id="copyMsg" aria-live="polite">メールは、曜日や時間を問わずお送りいただけます。件名に「AI・DX研修の件」とお書きください。</p>
+    <div class="clinks">
+     <a href="https://t-suzuki2021.github.io/josei-concierge-demo/lp.html#plan" target="_blank" rel="noopener">研修プランを自分で作ってみる →</a>
+     <a href="https://t-suzuki2021.github.io/josei-concierge-demo/lp.html#menu" target="_blank" rel="noopener">業種・職種別メニューを見る →</a>
+    </div>
+   </aside>
   </div>
  </div>
 </section>
@@ -1428,11 +1496,44 @@ var JOBS=[
 })();
 
 /* ---------- メールのコピー ---------- */
+var MAILTO='hojokin@smartcontents.co.jp';
 $('#copyMail').addEventListener('click',function(){
- var msg=$('#copyMsg'),t='info@smartcontents.co.jp';
+ var msg=$('#copyMsg');
  function ng(){var r=document.createRange();r.selectNodeContents($('.cbox dd.mail'));var s=getSelection();s.removeAllRanges();s.addRange(r);msg.textContent='アドレスを選択しました。コピーしてお使いください。'}
- try{navigator.clipboard.writeText(t).then(function(){msg.textContent='コピーしました。メールの宛先に貼り付けてください。'},ng)}catch(e){ng()}
+ try{navigator.clipboard.writeText(MAILTO).then(function(){msg.textContent='コピーしました。メールの宛先に貼り付けてください。'},ng)}catch(e){ng()}
 });
+
+/* ---------- お問い合わせフォーム：内容をまとめて、メールの作成画面に渡す ---------- */
+(function(){
+ var form=$('#cForm');if(!form)return;
+ var g=function(id){return document.getElementById(id)},val=function(id){return g(id).value.trim()};
+ form.addEventListener('submit',function(e){
+  e.preventDefault();
+  var err=[],topics=$$('#cTopics input:checked').map(function(c){return c.value}),m=val('cMail');
+  [['cCo','会社名'],['cName','お名前'],['cMail','メールアドレス']].forEach(function(p){var bad=!val(p[0]);g(p[0]).classList.toggle('bad',bad);if(bad)err.push(p[1])});
+  if(m&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m)){g('cMail').classList.add('bad');err.push('メールアドレスの形')}
+  if(!topics.length)err.push('ご相談の内容');
+  if(!g('cAgree').checked)err.push('プライバシーポリシーへの同意');
+  var eb=g('cErr'),done=g('cDone');
+  if(err.length){eb.textContent='次の項目をご確認ください：'+err.join('、');eb.hidden=false;done.hidden=true;return}
+  eb.hidden=true;
+  var no='（記入なし）',ns='（選択なし）',co=val('cCo');
+  var body=['「実践できる！ AI・DX研修2026」について、問い合わせます。','',
+   '■会社名：'+co,'■お名前：'+val('cName'),'■メールアドレス：'+m,'■電話番号：'+(val('cTel')||no),
+   '■業種：'+(g('cInd').value||ns),'■受講を考えている人数：'+(g('cNum').value||ns),'■研修を始めたい時期：'+(g('cWhen').value||ns),
+   '■ご相談の内容：'+topics.join('／'),'■くわしい内容：',val('cMsg')||no].join('\n');
+  var sub='【AI・DX研修2026】お問い合わせ（'+co+'）';
+  g('cOut').value='宛先：'+MAILTO+'\n件名：'+sub+'\n\n'+body;
+  g('cSend').href='mailto:'+MAILTO+'?subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(body);
+  g('cNote').textContent='メールの作成画面が開かない場合は、「内容をコピーする」を押し、'+MAILTO+' あてのメールに貼り付けてお送りください。';
+  done.hidden=false;done.scrollIntoView({block:'nearest',behavior:RM?'auto':'smooth'});
+ });
+ g('cCopy').addEventListener('click',function(){
+  var out=g('cOut'),note=g('cNote');
+  function ng(){out.focus();out.select();note.textContent='内容を選択しました。コピーして、メールに貼り付けてください。'}
+  try{navigator.clipboard.writeText(out.value).then(function(){note.textContent='コピーしました。'+MAILTO+' あてのメールに貼り付けてお送りください。'},ng)}catch(e){ng()}
+ });
+})();
 
 /* ---------- 画面に入ったときの動き ---------- */
 (function(){
