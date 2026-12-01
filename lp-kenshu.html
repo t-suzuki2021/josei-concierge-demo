@@ -1,0 +1,1179 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-lp-32.png">
+<link rel="icon" type="image/svg+xml" href="favicon-lp.svg">
+<link rel="apple-touch-icon" href="favicon-lp-180.png">
+<title>助成金で始めるAI・DX研修</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Zen+Kurenaido&display=swap">
+<style>
+/* レイアウトの考え方：黒板（深緑）の導入 → 方眼ノートの紙面に、数字・画面・図解を交互に並べる。背景は「右上がりの線」がゆっくり流れる */
+:root{
+  --board:#0F4C3F; --board-d:#0A382E; --board-l:#1B6654;
+  --ink:#15231E; --muted:#56655F; --paper:#F4F7F5; --card:#FFFFFF; --line:#D3DDD8; --tint:#E3F0EA;
+  --red:#CF3F1F; --red-d:#A93217; --marker:#FFE55E; --amber:#F2B735; --chalk:#F3F6EF; --chalk-2:#BFD4CB;
+  --ok:#12805C; --ng:#B4372B;
+  --jp:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic","Meiryo",sans-serif;
+  --num:"Barlow Condensed","Zen Kaku Gothic New","Arial Narrow",sans-serif;
+  --hand:"Zen Kurenaido","Zen Kaku Gothic New","Hiragino Maru Gothic ProN",sans-serif;
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;font-family:var(--jp);font-size:16px;line-height:1.85;color:var(--ink);background:var(--paper);
+  background-image:linear-gradient(rgba(15,76,63,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(15,76,63,.055) 1px,transparent 1px);background-size:28px 28px;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--card)}
+#pagebg{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+h1,h2,h3,h4,p,ul,ol,dl,dd,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:inherit}
+img{display:block;max-width:100%;height:auto}
+.w{max-width:1140px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.num{font-family:var(--num);font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:.01em}
+.mk{background:linear-gradient(transparent 62%,var(--marker) 62%)}
+.hand{font-family:var(--hand)}
+.nw{display:inline-block}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+
+/* ヘッダー */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.top-in{display:flex;align-items:center;gap:20px;height:60px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;min-width:0}
+.brand i{flex:none;width:34px;height:34px;border-radius:8px;background:var(--board);display:grid;place-items:center}
+.brand i svg{width:20px;height:20px}
+.brand b{display:block;font-size:14px;font-weight:900;line-height:1.2;white-space:nowrap}
+.brand small{display:block;font-size:11px;color:var(--muted);line-height:1.3;white-space:nowrap}
+.top nav{display:flex;gap:18px;margin-left:auto;font-size:13.5px;font-weight:700}
+.top nav a{text-decoration:none;padding:6px 0;border-bottom:2px solid transparent}
+.top nav a:hover{border-color:var(--red)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:12px 26px;border-radius:6px;background:var(--red);color:#fff;font-weight:900;font-size:16px;text-decoration:none;line-height:1.35;box-shadow:0 4px 0 var(--red-d);transition:transform .12s,box-shadow .12s;text-align:center}
+.btn:hover{transform:translateY(2px);box-shadow:0 2px 0 var(--red-d)}
+.btn svg{width:18px;height:18px;flex:none}
+.btn.ghost{background:transparent;color:var(--chalk);box-shadow:inset 0 0 0 2px var(--chalk-2)}
+.btn.ghost:hover{box-shadow:inset 0 0 0 2px #fff;transform:none}
+.btn.line{background:var(--card);color:var(--board);box-shadow:inset 0 0 0 2px var(--board)}
+.btn.line:hover{background:var(--tint);transform:none}
+.btn.sm{min-height:40px;padding:6px 16px;font-size:13.5px;box-shadow:0 3px 0 var(--red-d)}
+@media (max-width:900px){.top nav{display:none}.top .btn{margin-left:auto}}
+
+/* 黒板（導入） */
+.hero{position:relative;background:var(--board);color:var(--chalk);overflow:hidden;border-bottom:10px solid #C9A46A}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 20% 10%,rgba(255,255,255,.07),transparent 60%),repeating-linear-gradient(97deg,rgba(255,255,255,.018) 0 3px,transparent 3px 9px);pointer-events:none}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%}
+.hero-in{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:44px;align-items:center;padding-block:56px 40px}
+.tag{display:inline-block;font-size:13px;font-weight:700;line-height:1.5;padding:5px 12px;border:1.5px solid var(--chalk-2);border-radius:3px;color:var(--chalk)}
+.hero h1{margin-top:18px;font-weight:900;line-height:1.28;letter-spacing:.01em;font-size:clamp(30px,4vw,50px)}
+.hero h1 span{display:block}
+.hero h1 em{font-style:normal;color:var(--marker)}
+.hero h1 .l3{margin-top:12px;font-size:.66em;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 6px;white-space:nowrap}
+.hero h1 .big{font-family:var(--num);font-size:2.9em;line-height:.8;color:var(--marker);letter-spacing:-.01em}
+.hero h1 .pc{font-family:var(--num);font-size:1.5em;color:var(--marker);margin-right:4px}
+.hero .lead{margin-top:20px;font-size:16.5px;line-height:1.95;color:#E4ECE6;max-width:34em}
+.hero .lead b{color:#fff;border-bottom:2px solid var(--marker)}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.fine{font-size:12px;line-height:1.7;color:var(--chalk-2);margin-top:14px}
+.chalknote{position:absolute;font-family:var(--hand);color:var(--marker);font-size:19px;line-height:1.4;transform:rotate(-5deg);pointer-events:none}
+.h1wrap{position:relative}
+.h1wrap .chalknote{position:static;display:block;transform:rotate(-2deg);transform-origin:left center;margin:2px 0 0 5.4em}
+@media (max-width:1000px){.hero-in{grid-template-columns:minmax(0,1fr);gap:34px;padding-block:40px 32px}.h1wrap .chalknote{margin-left:0}}
+
+/* 研修画面（HTMLで組んだ演習画面） */
+.win{background:var(--card);color:var(--ink);border-radius:10px;box-shadow:0 18px 40px rgba(6,30,24,.28),0 0 0 1px rgba(21,35,30,.12);overflow:hidden;min-width:0}
+.win-bar{display:flex;align-items:center;gap:10px;padding:9px 12px;background:#EDF2EF;border-bottom:1px solid var(--line);font-size:12px;font-weight:700;color:var(--muted)}
+.win-bar .dots{display:flex;gap:5px;flex:none}
+.win-bar .dots i{width:9px;height:9px;border-radius:50%;background:#C5D0CA}
+.win-bar span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.win-bar .lv{margin-left:auto;flex:none;background:var(--board);color:#fff;font-size:11px;padding:1px 8px;border-radius:99px}
+.ex{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);font-size:13px;line-height:1.7}
+.ex>div{padding:14px;min-width:0}
+.ex>div+div{border-left:1px solid var(--line);background:#FAFCFB}
+.ex h4{font-size:11.5px;font-weight:900;color:var(--board);letter-spacing:.06em;margin-bottom:6px;display:flex;align-items:center;gap:6px}
+.ex h4::before{content:"";width:8px;height:8px;background:var(--amber);border-radius:2px}
+.ex .box{border:1px solid var(--line);border-radius:6px;padding:9px 10px;background:#fff;margin-bottom:10px}
+.ex .prompt{font-family:ui-monospace,"SFMono-Regular",Consolas,"Zen Kaku Gothic New",monospace;font-size:12px;line-height:1.75;background:#F3F7F5;border-style:dashed}
+.ex li{position:relative;padding-left:14px}
+.ex li::before{content:"";position:absolute;left:2px;top:.72em;width:5px;height:5px;border-radius:50%;background:var(--board-l)}
+.ex ol{counter-reset:o}
+.ex ol li{counter-increment:o;padding-left:20px}
+.ex ol li::before{content:counter(o);background:none;width:auto;height:auto;top:0;left:0;font-family:var(--num);font-weight:700;color:var(--board);font-size:14px}
+.flag{background:#FFF1C9;border-bottom:2px solid var(--amber);padding:0 2px}
+.flag{display:inline-block}
+.flag small{font-size:10.5px;font-weight:900;color:#8A5A00;margin-left:4px;white-space:nowrap}
+.chk{display:grid;gap:3px;font-size:12.5px}
+.chk span{display:flex;gap:7px;align-items:flex-start}
+.chk span::before{content:"";flex:none;width:14px;height:14px;margin-top:.3em;border:1.5px solid var(--board);border-radius:3px;background:#fff}
+.chk span.on::before{background:var(--board) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M3 7.3l2.6 2.6L11 4.4' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E") center/contain}
+.teacher{display:flex;gap:10px;align-items:flex-start;padding:10px 14px;background:#FFF9DC;border-top:1px solid #EAD98F;font-size:12.5px;line-height:1.7}
+.teacher b{flex:none;font-size:11px;background:var(--ink);color:#fff;padding:1px 8px;border-radius:3px;margin-top:2px}
+.caret::after{content:"";display:inline-block;width:7px;height:1em;margin-left:2px;vertical-align:-2px;background:var(--board);animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.tbl{width:100%;border-collapse:collapse;font-size:12.5px;font-variant-numeric:tabular-nums}
+.tbl th,.tbl td{padding:4px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.tbl th:first-child,.tbl td:first-child{text-align:left}
+.tbl thead th{font-size:11px;color:var(--muted);font-weight:700;background:#F3F7F5}
+.tbl tfoot td{font-weight:900;border-bottom:0}
+.mbar{display:grid;grid-template-columns:34px minmax(0,1fr) 34px;gap:6px;align-items:center;font-size:12px;margin-top:4px}
+.mbar i{display:block;height:12px;border-radius:2px;background:var(--board-l)}
+.mbar.low i{background:var(--red)}
+.match{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;font-size:12.5px;padding:7px 10px;border-radius:6px;background:var(--tint);margin-top:10px}
+.match b{color:var(--ok)}
+.flowx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 24px;padding:16px 14px;font-size:12.5px;line-height:1.5}
+.node{min-width:0;border:1.5px solid var(--line);border-radius:8px;padding:8px 9px;background:#fff;position:relative}
+.node:not(:nth-child(3n))::after{content:"→";position:absolute;right:-19px;top:50%;transform:translateY(-50%);color:var(--muted);font-weight:900}
+.node b.n{font-family:var(--num);font-size:15px;color:var(--muted);margin-right:5px}
+.node small{display:inline-block;font-size:10.5px;font-weight:900;padding:0 7px;border-radius:99px;margin-bottom:4px}
+.node.ai{border-color:var(--board-l)}.node.ai small{background:var(--tint);color:var(--board)}
+.node.hm{border-color:var(--amber);background:#FFFBEA}.node.hm small{background:var(--amber);color:#3d2c00}
+.node.io small{background:#E9EEEB;color:var(--muted)}
+@media (max-width:420px){.flowx{grid-template-columns:repeat(2,minmax(0,1fr))}.node::after{display:none}}
+.hero-tabs{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+.hero-tabs button{appearance:none;border:1.5px solid var(--chalk-2);background:transparent;color:var(--chalk);font:700 12.5px/1.4 var(--jp);padding:6px 12px;border-radius:99px;cursor:pointer;position:relative;overflow:hidden}
+.hero-tabs button[aria-selected="true"]{background:var(--chalk);color:var(--board);border-color:var(--chalk)}
+.hero-tabs button[aria-selected="true"].auto::after{content:"";position:absolute;left:0;bottom:0;height:3px;background:var(--red);animation:prog 7s linear forwards}
+@keyframes prog{from{width:0}to{width:100%}}
+.shotcap{font-size:11.5px;color:var(--chalk-2);margin-top:10px;line-height:1.6}
+@media (max-width:560px){.ex{grid-template-columns:minmax(0,1fr)}.ex>div+div{border-left:0;border-top:1px solid var(--line)}}
+
+/* 黒板下の数字 */
+.chalkrow{position:relative;z-index:2;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1.5px dashed rgba(243,246,239,.35);margin-top:8px}
+.chalkrow div{padding:18px 14px 22px;border-left:1.5px dashed rgba(243,246,239,.35);min-width:0}
+.chalkrow div:first-child{border-left:0;padding-left:0}
+.chalkrow dt{font-size:12.5px;font-weight:700;color:var(--chalk-2)}
+.chalkrow dd{font-weight:900;font-size:15px;line-height:1.3;margin-top:2px}
+.chalkrow dd .num{font-size:44px;line-height:1;color:#fff}
+.chalkrow small{display:block;font-size:11.5px;font-weight:500;color:var(--chalk-2);margin-top:6px;line-height:1.5}
+@media (max-width:760px){.chalkrow{grid-template-columns:repeat(2,minmax(0,1fr))}.chalkrow div:nth-child(3){border-left:0;padding-left:0}.chalkrow div:nth-child(n+3){border-top:1.5px dashed rgba(243,246,239,.35)}}
+
+/* 流れる職種名 */
+.ticker{background:var(--ink);color:#fff;overflow:hidden;white-space:nowrap;padding-block:11px;font-size:13.5px;font-weight:700}
+.ticker div{display:inline-block;animation:tick 70s linear infinite;padding-left:0}
+.ticker span{margin-right:26px}
+.ticker span::before{content:"／";color:var(--amber);margin-right:26px}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* 節 */
+.sec{padding-block:84px;position:relative}
+.sec.card{background:rgba(255,255,255,.9);border-block:1px solid var(--line)}
+.sec.dark{background:var(--board);color:var(--chalk)}
+.sec.dark::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(97deg,rgba(255,255,255,.018) 0 3px,transparent 3px 9px);pointer-events:none}
+.sec.dark>.w{position:relative;z-index:1}
+.head{max-width:900px;margin-bottom:38px}
+.head p{max-width:46em}
+.head .lab{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:900;color:var(--board);background:var(--tint);padding:3px 12px 3px 10px;border-left:5px solid var(--board)}
+.dark .head .lab{background:rgba(255,255,255,.1);color:var(--marker);border-color:var(--marker)}
+.head h2{font-size:clamp(25px,3.5vw,40px);font-weight:900;line-height:1.42;margin-top:14px;letter-spacing:.005em}
+.head p{margin-top:14px;color:var(--muted);font-size:16px}
+.dark .head p{color:#DDE7E0}
+.src{font-size:11.5px;line-height:1.65;color:var(--muted);margin-top:14px}
+.src a{color:var(--board);text-underline-offset:2px}
+.dark .src{color:var(--chalk-2)}.dark .src a{color:#fff}
+@media (max-width:640px){.sec{padding-block:56px}}
+
+/* 数字で見る */
+.stats{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:24px;min-width:0}
+.panel h3{font-size:15px;font-weight:900;line-height:1.5}
+.panel .cap{font-size:12.5px;color:var(--muted);margin-top:2px}
+.hb{display:grid;grid-template-columns:5.2em minmax(0,1fr) 4.2em;gap:10px;align-items:center;margin-top:16px;font-weight:700;font-size:14px}
+.hb .track{height:30px;background:#EDF2EF;border-radius:3px;overflow:hidden}
+.hb .fill{display:block;height:100%;background:var(--board-l);border-radius:3px;transition:width 1.1s cubic-bezier(.2,.7,.2,1)}
+.hb.key .fill{background:var(--red)}
+.hb .v{font-family:var(--num);font-size:30px;line-height:1;text-align:right}
+.hb .v small{font-size:15px}
+.pre .fill{width:0!important}
+.donut{display:flex;gap:20px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.donut svg{width:170px;height:170px;flex:none}
+.donut .big{font-family:var(--num);font-size:68px;line-height:.9;color:var(--board)}
+.donut .big small{font-size:28px}
+.lg{font-size:13px;display:grid;gap:4px;margin-top:10px}
+.lg span{display:flex;align-items:center;gap:8px}
+.lg i{width:12px;height:12px;border-radius:2px;flex:none}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:20px}
+.fact{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 22px;min-width:0}
+.fact .n{font-family:var(--num);font-size:56px;line-height:1;color:var(--red)}
+.fact .n small{font-size:24px}
+.fact .n .from{color:var(--muted);font-size:34px}
+.fact h3{font-size:15px;font-weight:900;margin-top:10px;line-height:1.55}
+.fact p{font-size:13.5px;color:var(--muted);margin-top:6px;line-height:1.75}
+.verdict{margin-top:34px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center;background:var(--ink);color:#fff;border-radius:8px;padding:26px 30px}
+.verdict .q{font-size:clamp(20px,2.6vw,29px);font-weight:900;line-height:1.5}
+.verdict .q em{font-style:normal;color:var(--marker)}
+.verdict p{font-size:14.5px;color:#D5DED8}
+.verdict svg{width:64px;height:64px}
+@media (max-width:860px){.stats,.trio{grid-template-columns:minmax(0,1fr)}.verdict{grid-template-columns:minmax(0,1fr)}.verdict svg{display:none}}
+
+/* お悩み */
+.worries{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.worry{background:var(--card);border:1px solid var(--line);border-radius:8px 8px 8px 0;padding:18px 20px 18px 50px;position:relative;font-weight:700;line-height:1.7;min-width:0}
+.worry::before{content:"";position:absolute;left:18px;top:22px;width:20px;height:20px;border:2px solid var(--board);border-radius:4px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M4 10.5l4 4L16.5 5' fill='none' stroke='%23CF3F1F' stroke-width='3'/%3E%3C/svg%3E") center/contain}
+.worry small{display:block;font-weight:500;color:var(--muted);font-size:13px;margin-top:4px;line-height:1.7}
+.answer{margin-top:28px;text-align:center;font-size:clamp(19px,2.4vw,26px);font-weight:900;line-height:1.6}
+.answer::before{content:"";display:block;width:2px;height:34px;background:var(--ink);margin:0 auto 12px}
+@media (max-width:860px){.worries{grid-template-columns:minmax(0,1fr)}}
+
+/* 目的（3段） */
+.steps3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border:2px solid var(--chalk-2);border-radius:8px;overflow:hidden}
+.st{padding:26px 24px 28px;min-width:0;position:relative}
+.st+.st{border-left:2px dashed rgba(243,246,239,.35)}
+.st .lv{font-family:var(--hand);font-size:20px;color:var(--marker)}
+.st .hh{font-family:var(--num);font-size:54px;line-height:1;color:#fff;float:right}
+.st .hh small{font-size:20px}
+.st h3{font-size:20px;font-weight:900;line-height:1.5;margin-top:8px;clear:both}
+.st p{font-size:14.5px;color:#DDE7E0;margin-top:8px}
+.st ul{margin-top:12px;font-size:13.5px;display:grid;gap:4px}
+.st li{padding-left:16px;position:relative;color:#EEF3EE}
+.st li::before{content:"";position:absolute;left:0;top:.75em;width:8px;height:2px;background:var(--marker)}
+.yearbar{margin-top:26px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;font-size:13.5px}
+.yearbar .rail{display:grid;grid-template-columns:repeat(3,1fr);height:16px;border-radius:99px;overflow:hidden;background:rgba(255,255,255,.12)}
+.yearbar .rail i{background:var(--marker);opacity:.55;border-right:2px solid var(--board)}
+.yearbar .rail i:nth-child(2){opacity:.78}.yearbar .rail i:nth-child(3){opacity:1}
+@media (max-width:860px){.steps3{grid-template-columns:minmax(0,1fr)}.st+.st{border-left:0;border-top:2px dashed rgba(243,246,239,.35)}}
+
+/* 職種別 */
+.jobtabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.jobtabs button{appearance:none;font:700 14px/1.4 var(--jp);padding:9px 16px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.jobtabs button small{font-weight:500;color:var(--muted);font-size:11.5px;margin-left:4px}
+.jobtabs button[aria-selected="true"]{background:var(--board);border-color:var(--board);color:#fff}
+.jobtabs button[aria-selected="true"] small{color:var(--chalk-2)}
+.jobpanel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:0;background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.jobpanel>div{padding:26px;min-width:0}
+.jobpanel .l{background:#F7FAF8;border-right:1px solid var(--line)}
+.jobpanel h3{font-size:22px;font-weight:900;line-height:1.4}
+.jobpanel .who{font-size:13.5px;color:var(--muted);margin-top:2px}
+.jobpanel h4{font-size:12.5px;font-weight:900;color:var(--board);margin:18px 0 8px;letter-spacing:.04em}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font-size:13px;font-weight:700;line-height:1.5;padding:3px 10px;border-radius:4px;background:#fff;border:1px solid var(--line)}
+.can{display:grid;gap:10px}
+.can li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start;font-size:15px;line-height:1.7;font-weight:500}
+.can li i{font-style:normal;font-size:11.5px;font-weight:900;background:var(--ink);color:#fff;border-radius:3px;padding:2px 8px;margin-top:3px;white-space:nowrap}
+.can li b{font-weight:900}
+.sets{display:grid;gap:6px;margin-top:6px}
+.sets div{display:grid;grid-template-columns:4.6em minmax(0,1fr) auto;gap:10px;align-items:center;font-size:13.5px;padding:8px 12px;border-radius:6px;background:var(--tint);font-weight:700}
+.sets div b{color:var(--board)}
+.sets div span.num{font-size:20px;line-height:1}
+.more{display:inline-flex;align-items:center;gap:6px;margin-top:16px;font-weight:900;color:var(--board);text-underline-offset:3px}
+@media (max-width:860px){.jobpanel{grid-template-columns:minmax(0,1fr)}.jobpanel .l{border-right:0;border-bottom:1px solid var(--line)}}
+
+/* 研修画面の紹介 */
+.scr{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:40px;align-items:center;margin-top:56px}
+.scr:first-of-type{margin-top:0}
+.scr.rev{grid-template-columns:minmax(0,1.22fr) minmax(0,.78fr)}
+.scr.rev .txt{order:2}
+.scr .txt .lv{display:inline-block;font-size:12.5px;font-weight:900;color:#fff;background:var(--board);padding:2px 12px;border-radius:99px}
+.scr .txt h3{font-size:clamp(20px,2.3vw,26px);font-weight:900;line-height:1.5;margin-top:10px}
+.scr .txt p{margin-top:10px;color:var(--muted);font-size:15px}
+.scr .txt ul{margin-top:14px;display:grid;gap:8px;font-size:14.5px;font-weight:700}
+.scr .txt li{padding-left:26px;position:relative;line-height:1.7}
+.scr .txt li::before{content:"";position:absolute;left:0;top:.45em;width:16px;height:16px;border-radius:50%;background:var(--red) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.3l2.6 2.6L12 5.2' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E") center/contain}
+.scr .win{box-shadow:0 14px 30px rgba(21,35,30,.14),0 0 0 1px rgba(21,35,30,.14)}
+.scr .memo{position:relative}
+.scr .memo .hand{position:absolute;right:8px;top:-30px;font-size:18px;color:var(--red);transform:rotate(3deg);white-space:nowrap}
+@media (max-width:900px){.scr{grid-template-columns:minmax(0,1fr);gap:22px}.scr.rev .txt{order:0}.scr .memo .hand{position:static;display:block;margin-bottom:4px;transform:none}}
+
+/* 画面写真（実物） */
+.shot{border-radius:10px;overflow:hidden;background:#fff;box-shadow:0 14px 30px rgba(21,35,30,.14),0 0 0 1px rgba(21,35,30,.14);min-width:0}
+.shot .view{height:440px;overflow:hidden;position:relative}
+.shot .view img{width:100%;animation:pan 26s ease-in-out infinite alternate}
+.shot:hover .view img{animation-play-state:paused}
+@keyframes pan{0%,8%{transform:translateY(0)}92%,100%{transform:translateY(calc(-100% + 440px))}}
+.phone{flex:1 1 0;min-width:0;max-width:250px;border:8px solid #1B2A25;border-radius:34px;overflow:hidden;background:#fff;box-shadow:0 16px 34px rgba(21,35,30,.22);flex:none}
+.phone .view{aspect-ratio:9/17;overflow:hidden}
+.phone .view img{width:100%;animation:pan2 22s ease-in-out infinite alternate}
+@keyframes pan2{0%,10%{transform:translateY(0)}90%,100%{transform:translateY(-52%)}}
+.phone.still .view img{animation:none}
+.cur{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:34px;align-items:start}
+.curtbl{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);font-size:14px}
+.curtbl caption{caption-side:top;text-align:left;font-weight:900;font-size:16px;padding:0 0 10px;line-height:1.5}
+.curtbl caption small{display:block;font-size:12.5px;color:var(--muted);font-weight:500}
+.curtbl th,.curtbl td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left;line-height:1.65}
+.curtbl thead th{background:var(--board);color:#fff;font-size:12.5px}
+.curtbl td:last-child,.curtbl th:last-child{text-align:right;white-space:nowrap;font-family:var(--num);font-size:19px;font-weight:700}
+.curtbl thead th:last-child{font-family:var(--jp);font-size:12.5px}
+.curtbl td small{display:block;color:var(--muted);font-size:12.5px}
+.curtbl tfoot td{font-weight:900;background:var(--tint);border-bottom:0}
+.points{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:30px}
+.pt{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--board);padding:16px 18px;min-width:0}
+.pt b{display:block;font-size:15.5px;font-weight:900;line-height:1.5}
+.pt span{display:block;font-size:13px;color:var(--muted);margin-top:4px;line-height:1.7}
+.figcap{font-size:12.5px;color:var(--muted);margin-top:10px;line-height:1.6}
+@media (max-width:900px){.cur{grid-template-columns:minmax(0,1fr)}.points{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.points{grid-template-columns:minmax(0,1fr)}}
+
+/* 助成金 */
+.money{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}
+.split{display:flex;height:74px;border-radius:6px;overflow:hidden;margin-top:16px;font-weight:900;color:#fff}
+.split div{display:flex;flex-direction:column;justify-content:center;padding:0 14px;min-width:0;line-height:1.25}
+.split .a{flex:75;background:var(--board)}
+.split .b{flex:25;background:var(--red)}
+.split .num{font-size:34px}
+.split small{font-size:11.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.plus{display:flex;gap:14px;align-items:center;margin-top:14px;padding:14px 16px;border:2px dashed var(--board-l);border-radius:6px;background:var(--tint)}
+.plus .num{font-size:40px;line-height:1;color:var(--board);white-space:nowrap}
+.plus .num small{font-size:16px}
+.plus p{font-size:13.5px;line-height:1.7}
+.otbl{width:100%;border-collapse:collapse;font-size:14px;margin-top:12px}
+.otbl th,.otbl td{border:1px solid var(--line);padding:9px 10px;text-align:center;line-height:1.5}
+.otbl thead th{background:#EDF2EF;font-size:12.5px}
+.otbl tbody th{background:#F7FAF8;font-weight:700;text-align:left;white-space:nowrap}
+.otbl td b{font-family:var(--num);font-size:24px;line-height:1}
+.otbl tr.me td,.otbl tr.me th{background:#FFFBE3}
+.scrollx{overflow-x:auto}
+.notes{margin-top:14px;font-size:13px;color:var(--muted);display:grid;gap:5px;line-height:1.75}
+.notes li{padding-left:1.2em;text-indent:-1.2em}
+.notes li::before{content:"※ "}
+
+/* 試算 */
+.sim{margin-top:26px;display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);background:var(--card);border:2px solid var(--ink);border-radius:8px;overflow:hidden}
+.sim>div{padding:26px;min-width:0}
+.sim .in{background:#F7FAF8;border-right:1px solid var(--line)}
+.sim h3{font-size:19px;font-weight:900;line-height:1.5}
+.sim h3 small{display:block;font-size:12.5px;font-weight:500;color:var(--muted)}
+.fld{margin-top:16px}
+.fld label,.fld .lb{display:block;font-size:13px;font-weight:900;margin-bottom:5px}
+.fld label small{font-weight:500;color:var(--muted)}
+.fld input[type=number],.fld select{width:100%;font:700 17px/1.4 var(--jp);padding:9px 12px;border:1.5px solid #A9B8B1;border-radius:6px;background:#fff;color:var(--ink)}
+.seg{display:flex;border:1.5px solid #A9B8B1;border-radius:6px;overflow:hidden;background:#fff}
+.seg label{flex:1;margin:0;text-align:center;font-size:14px;font-weight:700;padding:9px 6px;cursor:pointer;border-left:1px solid var(--line)}
+.seg label:first-of-type{border-left:0}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg input:checked+label{background:var(--board);color:#fff}
+.seg input:focus-visible+label{outline:3px solid var(--amber);outline-offset:-3px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.out .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:baseline;padding:10px 0;border-bottom:1px dashed var(--line);font-size:14.5px;font-weight:700}
+.out .row small{display:block;font-size:12px;font-weight:500;color:var(--muted);line-height:1.6}
+.out .row .num{font-size:30px;line-height:1}
+.out .row .num small{display:inline;font-size:14px;color:inherit;font-weight:700}
+.out .row.sum{border-bottom:0;padding-top:16px}
+.out .row.sum .num{font-size:52px;color:var(--red)}
+.viz{display:flex;height:22px;border-radius:4px;overflow:hidden;margin-top:6px;background:#EDF2EF}
+.viz i{display:block;height:100%;transition:width .5s}
+.viz .a{background:var(--board)}.viz .b{background:var(--red)}
+.vizlg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:12px;color:var(--muted);margin-top:6px}
+.vizlg span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;background:var(--board)}
+.vizlg span+span::before{background:var(--red)}
+.eff{margin-top:18px;padding:16px 18px;border-radius:6px;background:#FFFBE3;border:1px solid #EAD98F}
+.eff h4{font-size:14px;font-weight:900}
+.eff .line{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin-top:6px;font-weight:700;font-size:14px}
+.eff .num{font-size:34px;line-height:1;color:var(--board)}
+.eff p{font-size:12px;color:var(--muted);margin-top:6px;line-height:1.7}
+@media (max-width:900px){.money,.sim{grid-template-columns:minmax(0,1fr)}.sim .in{border-right:0;border-bottom:1px solid var(--line)}}
+
+/* 対象・対象外 */
+.ox{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.oxc{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 22px;min-width:0}
+.oxc .m{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:900;line-height:1.2;text-align:center;border:4px solid var(--amber);color:var(--ink)}
+.oxc.ng .m{border:0;background:linear-gradient(45deg,transparent 46%,#B9C4BE 46% 54%,transparent 54%),linear-gradient(-45deg,transparent 46%,#B9C4BE 46% 54%,transparent 54%);color:var(--ink)}
+.oxc b{display:block;font-size:15.5px;font-weight:900;line-height:1.65}
+.oxc span{display:block;font-size:13.5px;color:var(--muted);margin-top:4px;line-height:1.75}
+.ours{margin-top:22px;background:var(--tint);border-left:6px solid var(--board);padding:20px 24px;border-radius:0 8px 8px 0}
+.ours h3{font-size:17px;font-weight:900}
+.ours ul{margin-top:8px;display:grid;gap:4px;font-size:14.5px}
+.ours li{padding-left:18px;position:relative}
+.ours li::before{content:"";position:absolute;left:2px;top:.8em;width:8px;height:2px;background:var(--board)}
+@media (max-width:760px){.ox{grid-template-columns:minmax(0,1fr)}}
+
+/* メリット */
+.merits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border:1px solid var(--line);background:var(--card);border-radius:8px;overflow:hidden}
+.mer{padding:26px 24px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);min-width:0}
+.mer:nth-child(3n){border-right:0}
+.mer:nth-last-child(-n+3){border-bottom:0}
+.mer .no{font-size:12.5px;font-weight:900;color:var(--red);letter-spacing:.06em}
+.mer svg{width:44px;height:44px;display:block;margin:6px 0 10px}
+.mer h3{font-size:18px;font-weight:900;line-height:1.5}
+.mer p{font-size:14px;color:var(--muted);margin-top:8px;line-height:1.8}
+.mer .ex1{margin-top:10px;font-size:13px;font-weight:700;background:#F3F7F5;border-radius:4px;padding:6px 10px;line-height:1.65}
+@media (max-width:900px){.merits{grid-template-columns:minmax(0,1fr)}.mer{border-right:0}.mer:nth-last-child(-n+3){border-bottom:1px solid var(--line)}.mer:last-child{border-bottom:0}}
+
+/* 進め方 */
+.tl{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:40px;align-items:start}
+.tl ol{position:relative;display:grid;gap:0}
+.tl ol::before{content:"";position:absolute;left:21px;top:10px;bottom:10px;width:2px;background:var(--chalk-2);opacity:.6}
+.tl li{position:relative;padding:0 0 24px 62px}
+.tl li:last-child{padding-bottom:0}
+.tl li .c{position:absolute;left:0;top:0;width:44px;height:44px;border-radius:50%;background:var(--chalk);color:var(--board);display:grid;place-items:center;font-family:var(--num);font-size:22px;font-weight:700}
+.tl li.key .c{background:var(--marker)}
+.tl h3{font-size:18px;font-weight:900;line-height:1.5;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
+.tl h3 em{font-style:normal;font-size:12px;font-weight:900;color:var(--board);background:var(--marker);padding:1px 9px;border-radius:3px}
+.tl p{font-size:14.5px;color:#DDE7E0;margin-top:4px}
+.tl .who{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tl .who span{font-size:11.5px;font-weight:700;border:1px solid var(--chalk-2);border-radius:99px;padding:0 9px;color:var(--chalk)}
+.phones{display:flex;gap:16px;justify-content:center;align-items:flex-start;position:relative}
+.phones .phone:nth-child(2){margin-top:46px}
+.phones .chalknote{left:0;top:-34px;font-size:18px}
+@media (max-width:900px){.tl{grid-template-columns:minmax(0,1fr)}.phones{margin-top:34px}}
+
+
+/* サポート */
+.sup{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:center}
+.sup ul{display:grid;gap:14px;margin-top:6px}
+.sup li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:start}
+.sup li i{width:38px;height:38px;border-radius:8px;background:var(--tint);display:grid;place-items:center}
+.sup li i svg{width:22px;height:22px}
+.sup li b{display:block;font-weight:900;font-size:16px;line-height:1.5}
+.sup li span{display:block;font-size:14px;color:var(--muted);line-height:1.75}
+.law{margin-top:20px;font-size:13px;line-height:1.8;color:var(--muted);border:1px solid var(--line);background:#fff;border-radius:6px;padding:12px 16px}
+@media (max-width:900px){.sup{grid-template-columns:minmax(0,1fr)}}
+
+/* 質問 */
+.faq{display:grid;gap:10px;max-width:900px}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:8px}
+.faq summary{list-style:none;cursor:pointer;padding:16px 52px 16px 54px;font-weight:900;font-size:16px;line-height:1.6;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::before{content:"Q";position:absolute;left:18px;top:12px;font-family:var(--num);font-size:26px;color:var(--board);line-height:1.2}
+.faq summary::after{content:"";position:absolute;right:20px;top:24px;width:12px;height:12px;border-right:2.5px solid var(--ink);border-bottom:2.5px solid var(--ink);transform:rotate(45deg);transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(-135deg);top:28px}
+.faq .a{padding:0 22px 18px 54px;font-size:14.5px;color:#34433D;line-height:1.9}
+
+/* 参照資料 */
+.refs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.refs a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:12px 16px;text-decoration:none;font-size:14px;font-weight:700;line-height:1.55;min-width:0}
+.refs a:hover{border-color:var(--board);background:var(--tint)}
+.refs a small{display:block;font-weight:500;color:var(--muted);font-size:12px;overflow-wrap:anywhere}
+.refs a svg{width:16px;height:16px}
+@media (max-width:760px){.refs{grid-template-columns:minmax(0,1fr)}}
+
+/* 問い合わせ */
+.contact{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:36px;align-items:center}
+.contact h2{font-size:clamp(25px,3.4vw,40px);font-weight:900;line-height:1.45}
+.contact h2 em{font-style:normal;color:var(--marker)}
+.contact p{margin-top:14px;color:#DDE7E0}
+.cbox{background:var(--chalk);color:var(--ink);border-radius:8px;padding:26px}
+.cbox dt{font-size:12.5px;font-weight:900;color:var(--muted)}
+.cbox dd{font-family:var(--num);font-size:38px;font-weight:700;line-height:1.15;margin-bottom:12px;user-select:all;overflow-wrap:anywhere}
+.cbox dd.mail{font-size:25px}
+.cbox .btn{width:100%;margin-top:6px}
+.cbox .fine{color:var(--muted)}
+@media (max-width:860px){.contact{grid-template-columns:minmax(0,1fr)}}
+footer{background:var(--ink);color:#C9D4CE;font-size:12.5px;padding-block:26px;line-height:1.9}
+footer .w{display:flex;flex-wrap:wrap;gap:6px 22px;justify-content:space-between}
+footer a{color:#fff;text-underline-offset:2px}
+footer nav{display:flex;flex-wrap:wrap;gap:4px 18px}
+
+.rv{transform:translateY(18px);transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.rv.in{transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .ticker div,.shot .view img,.phone .view img,.caret::after,.hero-tabs button::after{animation:none!important}
+  .rv{transform:none;transition:none}.hb .fill,.viz i{transition:none}
+}
+</style>
+</head>
+<body>
+
+<canvas id="pagebg" aria-hidden="true"></canvas>
+
+<header class="top">
+ <div class="w top-in">
+  <a class="brand" href="#top" aria-label="スマートコンテンツ AI・DX研修">
+   <i><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 15l4.5-5 3.5 3L17 5" fill="none" stroke="#FFE55E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="17" cy="5" r="1.8" fill="#fff"/></svg></i>
+   <span><b>スマートコンテンツ</b><small>助成金を活用したAI・DX研修</small></span>
+  </a>
+  <nav aria-label="ページ内">
+   <a href="#why">なぜ今</a><a href="#jobs">職種別の内容</a><a href="#screens">研修の画面</a><a href="#josei">助成金</a><a href="#flow">進め方</a><a href="#faq">質問</a>
+  </nav>
+  <a class="btn sm" href="#contact">相談する</a>
+ </div>
+</header>
+
+<section class="hero" id="top">
+ <canvas id="herobg" aria-hidden="true"></canvas>
+ <div class="w hero-in">
+  <div>
+   <span class="tag">人材開発支援助成金（事業展開等リスキリング支援コース）を活用したAI・DX研修</span>
+   <div class="h1wrap">
+    <h1>
+     <span>社員が、AIを</span>
+     <span><em>自分の仕事で</em>使える</span>
+     <span>ようになる。</span>
+     <span class="l3">研修費の<b class="big">75</b><b class="pc">%</b>は、助成金で。</span>
+    </h1>
+    <span class="chalknote">↑ 中小企業の場合（大企業は60%）</span>
+   </div>
+   <p class="lead">営業は提案書。経理は請求書の照合。現場は日報。<b>職種ごとの「いつもの仕事」を題材にした、1回10時間の実務研修</b>です。中小企業なら、研修費の75%と、研修時間の賃金1時間あたり1,000円が助成の対象になります。</p>
+   <div class="cta-row">
+    <a class="btn" href="https://t-suzuki2021.github.io/josei-concierge-demo/lp.html#plan" target="_blank" rel="noopener">無料で研修プランを作る<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9h10M10 5l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <a class="btn ghost" href="#sim">助成額を試算する</a>
+   </div>
+   <p class="fine">※助成率・助成額は厚生労働省の公表資料によります（<a href="#refs" style="color:#fff">参照資料</a>）。助成の対象になるかは、計画届の内容をもとに労働局が判断します。</p>
+  </div>
+
+  <div>
+   <div class="hero-tabs" role="tablist" aria-label="研修の演習画面">
+    <button role="tab" aria-selected="true" data-h="0" id="ht0">文書をつくる</button>
+    <button role="tab" aria-selected="false" data-h="1" id="ht1">データを読む</button>
+    <button role="tab" aria-selected="false" data-h="2" id="ht2">流れを自動化する</button>
+   </div>
+   <div id="heroShow"></div>
+   <p class="shotcap">研修で行う演習の画面イメージです（職種：営業）。題材は演習用の架空のデータを使います。</p>
+  </div>
+ </div>
+
+ <div class="w">
+  <dl class="chalkrow">
+   <div><dt>研修費の助成（経費助成）</dt><dd><span class="num">75</span>%</dd><small>中小企業の場合。大企業は60%</small></div>
+   <div><dt>研修時間の賃金の助成</dt><dd>1人1時間 <span class="num">1,000</span>円</dd><small>中小企業の場合。大企業は500円</small></div>
+   <div><dt>1回の研修</dt><dd><span class="num">10</span>時間から</dd><small>1日2〜8時間で日程を組めます</small></div>
+   <div><dt>職種に合わせたカリキュラム</dt><dd><span class="num">177</span>種類</dd><small>13業種・40職種、3つのテーマ</small></div>
+  </dl>
+ </div>
+</section>
+
+<div class="ticker" aria-hidden="true"><div id="tick"></div></div>
+
+<main>
+
+<!-- なぜ今 -->
+<section class="sec" id="why">
+ <div class="w">
+  <div class="head rv">
+   <span class="lab">数字で見る、いまの状況</span>
+   <h2><span class="nw">生成AIを仕事で使っている会社は、</span><span class="nw">まだ<span class="mk">3社に1社</span>。</span><br><span class="nw">使っている会社の多くは、</span><span class="nw">効果を感じています。</span></h2>
+   <p>道具はもう、だれでも手に入ります。差がつくのは、社員がそれを自分の仕事で使えるかどうかです。</p>
+  </div>
+
+  <div class="stats">
+   <div class="panel rv" data-bars>
+    <h3>業務で生成AIを活用している企業の割合</h3>
+    <p class="cap">企業規模別（回答 1万312社）</p>
+    <div class="hb"><span>大企業</span><span class="track"><i class="fill" style="width:46.5%"></i></span><span class="v">46.5<small>%</small></span></div>
+    <div class="hb"><span>全体</span><span class="track"><i class="fill" style="width:34.5%"></i></span><span class="v">34.5<small>%</small></span></div>
+    <div class="hb key"><span>中小企業</span><span class="track"><i class="fill" style="width:32.4%"></i></span><span class="v">32.4<small>%</small></span></div>
+    <div class="hb key"><span>小規模企業</span><span class="track"><i class="fill" style="width:28%"></i></span><span class="v">28.0<small>%</small></span></div>
+    <p class="src">出典：帝国データバンク「生成AIに関する企業の動向調査（2026年3月）」。調査期間 2026年3月17日〜31日。</p>
+   </div>
+   <div class="panel rv">
+    <h3>活用している企業のうち、効果を感じている割合</h3>
+    <div class="donut">
+     <svg viewBox="0 0 120 120" role="img" aria-label="効果が出ている 86.7%（大いに 25.2%、やや 61.5%）">
+      <circle cx="60" cy="60" r="46" fill="none" stroke="#EDF2EF" stroke-width="18"/>
+      <circle cx="60" cy="60" r="46" fill="none" stroke="#1B6654" stroke-width="18" stroke-dasharray="250.6 289" transform="rotate(-90 60 60)"/>
+      <circle cx="60" cy="60" r="46" fill="none" stroke="#CF3F1F" stroke-width="18" stroke-dasharray="72.8 289" transform="rotate(-90 60 60)"/>
+     </svg>
+     <div>
+      <div class="big"><span data-count="86.7" data-dec="1">86.7</span><small>%</small></div>
+      <div class="lg">
+       <span><i style="background:#CF3F1F"></i>大いに効果が出ている 25.2%</span>
+       <span><i style="background:#1B6654"></i>やや効果が出ている 61.5%</span>
+      </div>
+     </div>
+    </div>
+    <p class="src">出典：同上。使いみちの上位は「文章の作成・要約・校正」45.1%、「情報収集」21.8%、「企画立案時のアイデア出し」11.0%。</p>
+   </div>
+  </div>
+
+  <div class="trio">
+   <div class="fact rv">
+    <div class="n"><span data-count="50.4" data-dec="1">50.4</span><small>%</small></div>
+    <h3>懸念の1位は「情報の正確性」</h3>
+    <p>AIの答えをそのまま使うのは危険です。確かめ方を知っている社員がいれば、安心して任せられます。</p>
+   </div>
+   <div class="fact rv">
+    <div class="n"><span data-count="18.8" data-dec="1">18.8</span><small>%</small></div>
+    <h3>「使いこなせる社員と、そうでない社員の差が広がった」</h3>
+    <p>AIによる悪影響として最も多く挙がった回答です。一部の人だけが使える状態は、不公平と属人化を生みます。</p>
+   </div>
+   <div class="fact rv">
+    <div class="n"><span class="from">49.7</span><small>%</small> → <span data-count="68.9" data-dec="1">68.9</span><small>%</small></div>
+    <h3>活用の方針を決めた企業が、1年で大きく増えた</h3>
+    <p>中小企業でも58.1%（大企業は74.0%）。方針は決めた。次は、現場で使える人を育てる段階です。</p>
+   </div>
+  </div>
+  <p class="src">出典：左・中央は帝国データバンク「生成AIに関する企業の動向調査（2026年3月）」。右は総務省「令和8年版 情報通信白書」（生成AIを「積極的に活用する方針」「領域を限定して利用する方針」の合計。2024年度調査 49.7% → 2025年度調査 68.9%）。リンクは<a href="#refs">参照資料</a>にまとめています。</p>
+
+  <div class="verdict rv">
+   <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="none" stroke="#FFE55E" stroke-width="3"/><path d="M18 40l9-10 7 6 12-15" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+   <div>
+    <p class="q">足りないのは、道具ではなく<em>「使いこなせる人」</em>。</p>
+    <p>だから、ツールの導入より先に、社員への研修が効きます。国も、その費用の大半を助成する制度を用意しています。</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- お悩み -->
+<section class="sec card" id="nayami">
+ <div class="w">
+  <div class="head rv">
+   <span class="lab">経営者の方から、よく伺う声</span>
+   <h2>こんなこと、ありませんか。</h2>
+  </div>
+  <div class="worries">
+   <div class="worry rv">AIのツールは契約した。でも、使っているのは一部の社員だけ。<small>使い方は各自に任せたまま。</small></div>
+   <div class="worry rv">社員が、お客様の情報をAIに入れてしまわないか心配。<small>ルールがなく、判断が人によって違う。</small></div>
+   <div class="worry rv">AIの研修を受けさせたが、仕事は変わらなかった。<small>一般的な話ばかりで、自分の業務に結びつかなかった。</small></div>
+   <div class="worry rv">人が採れない。いまの人数で、仕事を回す方法を探している。<small>書類・報告・集計に時間を取られている。</small></div>
+   <div class="worry rv">研修に出す費用と、その間の人件費が重い。<small>全員に受けさせる余裕がない。</small></div>
+   <div class="worry rv">助成金は使いたいが、手続きが難しそうで手が出ない。<small>期限や書類が多く、本業の時間が取られそう。</small></div>
+  </div>
+  <p class="answer rv">この研修は、<span class="mk">その6つに答えるために</span>組み立てています。</p>
+ </div>
+</section>
+
+<!-- 目的と3段階 -->
+<section class="sec dark" id="purpose">
+ <div class="w">
+  <div class="head rv">
+   <span class="lab">研修の目的</span>
+   <h2><span class="nw">「知っている」ではなく、</span><span class="nw">「自分の仕事で使える」まで。</span></h2>
+   <p>1回10時間の研修を、3段階で積み上げます。同じ内容は繰り返しません。1人あたり1年度に3回までが助成の対象なので、3回でちょうど1年分です。</p>
+  </div>
+  <div class="steps3 rv">
+   <div class="st">
+    <span class="hh">10<small>時間</small></span><span class="lv">初級1</span>
+    <h3>文書の仕事を、AIで速く正確に</h3>
+    <p>毎日書いている書類を題材に、AIで下書きし、正確さを確かめて仕上げる手順を身につけます。</p>
+    <ul><li>入力してよい情報かの判断基準</li><li>職種の文書に合った指示文の設計</li><li>事実と数値の確認手順</li></ul>
+   </div>
+   <div class="st">
+    <span class="hh">10<small>時間</small></span><span class="lv">初級2</span>
+    <h3>数字と記録を、AIで読み解く</h3>
+    <p>職種で扱うデータや会議の記録を、AIで集計・照合・整理して、報告にまとめます。</p>
+    <ul><li>集計の指示の出し方と検算</li><li>書類どうしの食い違いの洗い出し</li><li>音声からの記録づくり</li></ul>
+   </div>
+   <div class="st">
+    <span class="hh">10<small>時間</small></span><span class="lv">中級</span>
+    <h3>業務の流れごと、見直せる人に</h3>
+    <p>業務の流れを分解し、AIに任せる部分と人が確認する部分を切り分けて、自動化を設計します。</p>
+    <ul><li>AIを使う箇所の見つけ方</li><li>社内の文書をAIで検索する仕組み</li><li>AIの出力の品質を評価する手法</li></ul>
+   </div>
+  </div>
+  <div class="yearbar rv"><span>1年で <b class="num" style="font-size:26px">30</b> 時間</span><span class="rail"><i></i><i></i><i></i></span></div>
+ </div>
+</section>
+
+<!-- 職種別 -->
+<section class="sec" id="jobs">
+ <div class="w">
+  <div class="head rv">
+   <span class="lab">職種別の内容</span>
+   <h2><span class="nw">題材は、</span><span class="nw"><span class="mk">その職種の「いつもの仕事」</span>です。</span></h2>
+   <p>職種を選ぶと、研修で扱う書類・データと、受講後にできるようになることが変わります。ここでは9つの職種を例に挙げています。</p>
+  </div>
+  <div class="jobtabs" role="tablist" aria-label="職種" id="jobTabs"></div>
+  <div class="jobpanel" id="jobPanel" role="tabpanel"></div>
+  <a class="more" href="https://t-suzuki2021.github.io/josei-concierge-demo/lp.html#menu" target="_blank" rel="noopener">13業種・40職種のカリキュラムをすべて見る →</a>
+ </div>
+</section>
+
+<!-- 研修の画面 -->
+<section class="sec card" id="screens">
+ <div class="w">
+  <div class="head rv">
+   <span class="lab">研修の画面</span>
+   <h2><span class="nw">聞くだけの研修ではありません。</span><span class="nw">手を動かし、講師が添削します。</span></h2>
+   <p>各回の最後に2時間半の総合演習があります。下は、営業職の研修で行う演習の例です（画面はイメージ。題材は演習用の架空のデータ）。</p>
+  </div>
+
+  <div class="scr rv">
+   <div class="txt">
+    <span class="lv">初級1 ｜ 科目3（1.5時間）</span>
+    <h3><span class="nw">提案書の下書きを、</span><span class="nw">AIと一緒につくる</span></h3>
+    <p>必要な項目を洗い出し、指示文を書き、AIの下書きを確かめて直すところまでを、一人ずつ行います。</p>
+    <ul><li>目的・読み手・出力の形を指定する書き方</li><li>根拠のない数字を見つけて直す</li><li>価格や顧客の情報を入力しない判断</li></ul>
+   </div>
+   <div class="memo"><span class="hand">根拠のない数字は、講師が見逃しません</span><div data-mock="0"></div></div>
+  </div>
+
+  <div class="scr rev rv">
+   <div class="txt">
+    <span class="lv">初級2 ｜ 科目1（1.5時間）</span>
+    <h3><span class="nw">商談データを集計し、</span><span class="nw">必ず検算する</span></h3>
+    <p>表の整え方、集計の指示の出し方を学び、AIの結果を表計算で確かめる手順を体で覚えます。</p>
+    <ul><li>AIに渡す前の表データの整え方</li><li>合計・比率の検算のしかた</li><li>傾向と異常値の読み取り</li></ul>
+   </div>
+   <div data-mock="1"></div>
+  </div>
+
+  <div class="scr rv">
+   <div class="txt">
+    <span class="lv">中級 ｜ 科目2（1.5時間）</span>
+    <h3><span class="nw">「AIに任せる」と</span><span class="nw">「人が確認する」を</span><span class="nw">設計する</span></h3>
+    <p>商談の記録から次の提案までの流れを分解し、どこをAIに任せ、どこで人が確認するかを図にします。</p>
+    <ul><li>業務の分解と、効果の見積もり</li><li>人の承認を入れる位置の決め方</li><li>例外が起きたときの扱い</li></ul>
+   </div>
+   <div data-mock="2"></div>
+  </div>
+ </div>
+</section>
+
+<!-- カリキュラム -->
+<section class="sec" id="curriculum">
+ <div class="w">
+  <div class="head rv">
+   <span class="lab">カリキュラム</span>
+   <h2><span class="nw">10時間の中身を、</span><span class="nw">科目と時間まで決めて</span><span class="nw">お出しします。</span></h2>
+   <p>計画届には、科目ごとの内容と時間が必要です。業種・職種とご要望を伺えば、その場でプランを組み立てられます。</p>
+  </div>
+  <div class="cur">
+   <div class="rv scrollx">
+    <table class="curtbl">
+     <caption>例：生成AIで営業の文書業務を効率化する<small>初級1・実訓練時間10時間／到達目標：提案書・商談の報告などを生成AIで下書きし、正確さを確かめて仕上げられる</small></caption>
+     <thead><tr><th>科目と内容</th><th>時間</th></tr></thead>
+     <tbody>
+      <tr><td>生成AIの仕組みと、顧客の情報・価格の情報を扱うときの判断基準<small>回答が作られる仕組み、誤った情報の見分け方、入力してよいかの判断と対策</small></td><td>1.5h</td></tr>
+      <tr><td>営業の文書に合った指示文（プロンプト）の設計<small>目的・条件・出力形式の指定、例の示し方、提案書を題材にした比較演習</small></td><td>1.5h</td></tr>
+      <tr><td>提案書の下書きを作る手法<small>必要な項目の洗い出し、AIによる下書き、事実と数値の確認手順</small></td><td>1.5h</td></tr>
+      <tr><td>商談の報告の作成と要約<small>メモや箇条書きからの作成、要点の抽出、読み手に合わせた書き分け</small></td><td>1.5h</td></tr>
+      <tr><td>お客様へのメールの作成とチェック<small>下書きの作成、記載漏れ・誤りの確認、表現の見直し</small></td><td>1.5h</td></tr>
+      <tr><td>総合演習：営業の文書業務を通しで行う<small>演習用の題材を使い、下書き・確認・修正までを一人ずつ実施。講師が添削</small></td><td>2.5h</td></tr>
+     </tbody>
+     <tfoot><tr><td>実訓練時間の合計</td><td>10h</td></tr></tfoot>
+    </table>
+   </div>
+   <figure class="rv">
+    <div class="shot">
+     <div class="win-bar"><span class="dots"><i></i><i></i><i></i></span><span>研修プラン作成ツール（実際の画面）</span></div>
+     <div class="view"><img src="docs/img/m-plan.png" alt="研修プラン作成ツールの画面。業種と職種、困っていることを入れると、3セット30時間の研修プランと助成の見込みが表示される" loading="lazy" width="1200" height="1500"></div>
+    </div>
+    <figcaption class="figcap">業種・職種・ご要望を入れると、3回分のプランと日数、助成の見込みが出ます。入力した内容は送信されません。</figcaption>
+    <a class="btn line" style="margin-top:14px" href="https://t-suzuki2021.github.io/josei-concierge-demo/lp.html#plan" target="_blank" rel="noopener">研修プランを作ってみる</a>
+   </figure>
+  </div>
+  <div class="points">
+   <div class="pt rv"><b>1日2〜8時間で調整</b><span>10時間を、1日5時間×2日、1日2時間×5日など、業務に合わせて組めます。</span></div>
+   <div class="pt rv"><b>講師が来社、またはオンライン</b><span>会議室など、業務と区別できる場所で行います。同時双方向のオンラインにも対応します。</span></div>
+   <div class="pt rv"><b>3つのテーマから選べる</b><span>生成AI活用のほか、セキュリティ対策、宣伝マーケティング・顧客管理があります。</span></div>
+   <div class="pt rv"><b>過去の研修と重ならない</b><span>これまでに実施した研修を伺い、内容が重ならないように組み立てます。</span></div>
+  </div>
+ </div>
+</section>
+
+<!-- 助成金 -->
+<section class="sec card" id="josei">
+ <div class="w">
+  <div class="head rv">
+   <span class="lab">助成金のしくみ</span>
+   <h2><span class="nw">研修費の<span class="mk">75%</span>と、</span><span class="nw">研修時間の賃金が、</span><span class="nw">助成の対象です。</span></h2>
+   <p>人材開発支援助成金の「事業展開等リスキリング支援コース」は、DXを進めるための訓練などを対象に、訓練経費と訓練期間中の賃金の一部を国が助成する制度です。</p>
+  </div>
+  <div class="money">
+   <div class="panel rv">
+    <h3>お金の内訳（中小企業の場合）</h3>
+    <div class="split" role="img" aria-label="研修費のうち75%が経費助成、25%が会社の負担">
+     <div class="a"><span class="num">75%</span><small>経費助成（国から）</small></div>
+     <div class="b"><span class="num">25%</span><small>会社の負担</small></div>
+    </div>
+    <div class="plus">
+     <span class="num">+1,000<small>円</small></span>
+     <p><b>賃金助成：1人1時間あたり</b><br>研修を受けている時間の賃金の一部も助成されます（所定労働時間内の受講に限ります）。</p>
+    </div>
+    <ul class="notes">
+     <li>助成金は後払いです。研修費はいったん全額をお支払いいただき、支給申請のあとに入金されます。</li>
+     <li>eラーニング・通信制の訓練は経費助成のみで、賃金助成はありません。</li>
+    </ul>
+   </div>
+   <div class="panel rv">
+    <h3>公表されている助成率・限度額</h3>
+    <div class="scrollx">
+     <table class="otbl">
+      <thead><tr><th>企業規模</th><th>経費助成</th><th>賃金助成<br>（1人1時間）</th><th>経費助成の限度額<br>（1人・10〜100時間未満）</th></tr></thead>
+      <tbody>
+       <tr class="me"><th>中小企業</th><td><b>75%</b></td><td><b>1,000</b>円</td><td><b>30</b>万円</td></tr>
+       <tr><th>大企業</th><td><b>60%</b></td><td><b>500</b>円</td><td><b>20</b>万円</td></tr>
+      </tbody>
+     </table>
+    </div>
+    <ul class="notes">
+     <li>訓練時間は10時間以上。OFF-JT（事業活動と区別して行う訓練）であること。</li>
+     <li>受講回数は、同じ人につき1年度3回まで（うちeラーニングは1回まで）。</li>
+     <li>1事業所が1年度に受給できる額は1億円まで。</li>
+     <li>中小企業は、条件を満たして機器を導入した場合の「設備投資加算」（導入費用の50%）もあります。</li>
+    </ul>
+    <p class="src">出典：厚生労働省「事業展開等リスキリング支援コースのご案内」（令和8年4月8日版）、同「令和8年8月3日からの変更点について」。最新の内容は<a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/koyou/kyufukin/d01-1.html" target="_blank" rel="noopener">厚生労働省の公式ページ</a>でご確認ください。</p>
+   </div>
+  </div>
+
+  <div class="sim rv" id="sim">
+   <div class="in">
+    <h3>助成額の試算<small>数字を変えると、右の金額が変わります。入力した内容は送信されません。</small></h3>
+    <div class="fld"><span class="lb">企業規模</span>
+     <div class="seg"><input type="radio" name="sz" id="szS" value="s" checked><label for="szS">中小企業</label><input type="radio" name="sz" id="szL" value="l"><label for="szL">大企業</label></div>
+    </div>
+    <div class="two">
+     <div class="fld"><label for="sN">受講する人数</label><input id="sN" type="number" min="1" max="500" value="5" inputmode="numeric"></div>
+     <div class="fld"><label for="sSets">研修の回数 <small>（1回10時間）</small></label><select id="sSets"><option value="1">1回（10時間）</option><option value="2">2回（20時間）</option><option value="3" selected>3回（30時間）</option></select></div>
+    </div>
+    <div class="fld"><label for="sFee">研修費 <small>（1人・1回あたり・円）</small></label><input id="sFee" type="number" min="0" step="10000" value="100000" inputmode="numeric"></div>
+    <p class="src">研修費は仮の金額です。人数と内容を伺って、お見積りします。</p>
+   </div>
+   <div class="out">
+    <div class="row"><span>研修費の合計<small id="oFeeNote"></small></span><span class="num"><span id="oFee"></span><small>万円</small></span></div>
+    <div class="row"><span>経費助成の見込み<small id="oExpNote"></small></span><span class="num" style="color:var(--board)"><span id="oExp"></span><small>万円</small></span></div>
+    <div class="row"><span>賃金助成の見込み<small id="oWageNote"></small></span><span class="num" style="color:var(--board)"><span id="oWage"></span><small>万円</small></span></div>
+    <div class="viz" aria-hidden="true"><i class="a" id="vA"></i><i class="b" id="vB"></i></div>
+    <div class="vizlg"><span>経費助成</span><span>会社の負担</span></div>
+    <div class="row sum"><span>研修費の実質の負担<small>研修費の合計 − 経費助成。賃金助成は別に入ります</small></span><span class="num"><span id="oNet"></span><small>万円</small></span></div>
+    <div class="eff">
+     <h4>研修後の効果を、仮定を置いて計算すると</h4>
+     <div class="two" style="margin-top:8px">
+      <div class="fld" style="margin-top:0"><label for="sMin">1人1日あたり、短くなる時間</label><select id="sMin"><option value="15">15分</option><option value="30" selected>30分</option><option value="60">60分</option></select></div>
+      <div class="fld" style="margin-top:0"><label for="sPay">時間あたりの人件費 <small>（円）</small></label><input id="sPay" type="number" min="0" step="100" value="2500" inputmode="numeric"></div>
+     </div>
+     <div class="line"><span>年間 <span class="num" id="oHr"></span> 時間</span><span>人件費にして <span class="num" id="oYen"></span> 万円分</span></div>
+     <p>月20日・12か月で計算した仮の数字です。効果を約束するものではありません。実際の効果は、業務の内容と使い方で変わります。</p>
+    </div>
+   </div>
+  </div>
+  <ul class="notes">
+   <li>試算は、通学制または同時双方向のオンラインで、所定労働時間内に受講した場合の目安です。経費助成は、1人1回あたりの限度額（中小企業30万円、大企業20万円）までで計算しています。</li>
+   <li>実際の支給額は、労働局の審査で決まります。</li>
+  </ul>
+ </div>
+</section>
+
+<!-- 対象・対象外 -->
+<section class="sec" id="rule">
+ <div class="w">
+  <div class="head rv">
+   <span class="lab">対象になる研修、ならない研修</span>
+   <h2><span class="nw">令和8年8月から、</span><span class="nw">「どの職務に役立つか」が</span><span class="nw">はっきり問われるように</span><span class="nw">なりました。</span></h2>
+   <p>一般的なAIの入門や、だれにでも共通する内容の研修は、助成の対象外です。厚生労働省の資料に挙げられている例をご紹介します。</p>
+  </div>
+  <div class="ox">
+   <div class="oxc rv"><span class="m">助成<br>対象</span><div><b>生成AIを活用して、商品提案書の構成案作成・文章生成・修正方法を学ぶ、営業担当者向けの訓練</b><span>営業担当者の具体的な業務に直結し、そのまま活用できる内容のため。</span></div></div>
+   <div class="oxc ng rv"><span class="m">助成<br>対象外</span><div><b>生成AIを利用するために、汎用的なプロンプトの作り方を学ぶ訓練</b><span>特定の業務への具体的な適用を伴わない、汎用的な内容のため。</span></div></div>
+   <div class="oxc ng rv"><span class="m">助成<br>対象外</span><div><b>DXの概念、デジタル技術の概要、データ活用の考え方を学ぶ訓練</b><span>共通知識の習得にとどまり、具体的な作業として業務に直接適用される内容ではないため。</span></div></div>
+   <div class="oxc rv"><span class="m">選定が<br>大事</span><div><b>訓練の内容に沿って、受講する人を選んでいること</b><span>同じ訓練でも、その業務を担当していない人が受ける場合は対象外になります。</span></div></div>
+  </div>
+  <p class="src">出典：厚生労働省「人材開発支援助成金（事業展開等リスキリング支援コース）改正：令和8年8月3日からの変更点について」。経過措置があります。詳しくは支給要領・パンフレットをご確認ください。</p>
+  <div class="ours rv">
+   <h3>当社のカリキュラムは、この基準に合わせて組んでいます</h3>
+   <ul>
+    <li>科目ごとに、その職種のどの業務に役立つかを明記しています。</li>
+    <li>特定の製品の操作説明ではなく、業務で使うための手法として組み立てています。</li>
+    <li>演習は演習用の題材で行います（自社の実際の書類をつくる時間は、通常の事業活動として対象外になるため）。</li>
+    <li>職種に合わない科目は、差し替えて調整します。</li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<!-- メリット -->
+<section class="sec card" id="merit">
+ <div class="w">
+  <div class="head rv">
+   <span class="lab">会社にとってのメリット</span>
+   <h2>研修のあと、会社に残るもの。</h2>
+  </div>
+  <div class="merits rv">
+   <div class="mer"><span class="no">メリット 1</span>
+    <svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="17" fill="none" stroke="#0F4C3F" stroke-width="2.5"/><path d="M22 11v11l7 5" fill="none" stroke="#CF3F1F" stroke-width="3" stroke-linecap="round"/></svg>
+    <h3>書類と報告の時間が減る</h3><p>下書き・要約・集計をAIに任せ、人は確認と判断に時間を使えます。</p>
+    <div class="ex1">仮に1人1日30分なら、10人で年間1,200時間（月20日で計算）</div></div>
+   <div class="mer"><span class="no">メリット 2</span>
+    <svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="13" cy="16" r="5" fill="none" stroke="#0F4C3F" stroke-width="2.5"/><circle cx="31" cy="16" r="5" fill="none" stroke="#0F4C3F" stroke-width="2.5"/><path d="M4 36c0-6 4-9 9-9s9 3 9 9M22 36c0-6 4-9 9-9s9 3 9 9" fill="none" stroke="#CF3F1F" stroke-width="2.5"/></svg>
+    <h3>「できる人だけ」の状態がなくなる</h3><p>職種ごとに全員が同じ手順を学ぶので、使い方が人に依存しなくなります。</p>
+    <div class="ex1">指示文の型を、チームで使い回せる形にします</div></div>
+   <div class="mer"><span class="no">メリット 3</span>
+    <svg viewBox="0 0 44 44" aria-hidden="true"><path d="M22 5l14 5v10c0 9-6 15-14 19C14 35 8 29 8 20V10z" fill="none" stroke="#0F4C3F" stroke-width="2.5" stroke-linejoin="round"/><path d="M15 22l5 5 9-10" fill="none" stroke="#CF3F1F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <h3>情報の扱いに、共通の判断基準ができる</h3><p>お客様の情報や価格の情報を、入力してよいかどうか。各回の最初に、職種に合わせて確認します。</p>
+    <div class="ex1">「入れてよい情報」の基準を全員がそろえる</div></div>
+   <div class="mer"><span class="no">メリット 4</span>
+    <svg viewBox="0 0 44 44" aria-hidden="true"><rect x="7" y="8" width="30" height="28" rx="3" fill="none" stroke="#0F4C3F" stroke-width="2.5"/><path d="M13 28l6-7 5 4 7-9" fill="none" stroke="#CF3F1F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <h3>間違いに気づける目が育つ</h3><p>AIの答えの確かめ方、検算、書類どうしの照合を学びます。AIを使わない仕事の精度も上がります。</p>
+    <div class="ex1">事実確認・検算・照合を、手順として身につける</div></div>
+   <div class="mer"><span class="no">メリット 5</span>
+    <svg viewBox="0 0 44 44" aria-hidden="true"><path d="M8 34V20M18 34V12M28 34V24M38 34V8" fill="none" stroke="#0F4C3F" stroke-width="4" stroke-linecap="round"/><path d="M5 38h36" stroke="#CF3F1F" stroke-width="2.5"/></svg>
+    <h3>改善を自分で進める人が育つ</h3><p>中級では、業務の流れを分解して自動化を設計します。外部に頼り切らない体制の土台になります。</p>
+    <div class="ex1">「どこをAIに任せるか」を自社で決められる</div></div>
+   <div class="mer"><span class="no">メリット 6</span>
+    <svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="17" fill="none" stroke="#0F4C3F" stroke-width="2.5"/><path d="M15 14l7 9 7-9M22 23v10M16 25h12M16 30h12" fill="none" stroke="#CF3F1F" stroke-width="2.5" stroke-linecap="round"/></svg>
+    <h3>費用を抑えて、人に投資できる</h3><p>研修費の75%（中小企業）に加え、研修時間の賃金も助成の対象。育成に力を入れる会社として、採用や定着の面でも伝えやすくなります。</p>
+    <div class="ex1">5人・3回・1回10万円なら、経費助成の見込みは112.5万円</div></div>
+  </div>
+  <p class="src">時間や金額の例は、仮定を置いた計算です。効果や支給を約束するものではありません。</p>
+ </div>
+</section>
+
+<!-- 進め方 -->
+<section class="sec dark" id="flow">
+ <div class="w">
+  <div class="head rv">
+   <span class="lab">お申し込みから入金まで</span>
+   <h2><span class="nw">研修を始める1か月前までに、</span><span class="nw">計画届の提出が必要です。</span></h2>
+   <p>手続きには順番と期限があります。期限と書類は、専用の画面で一緒に管理します。</p>
+  </div>
+  <div class="tl">
+   <ol class="rv">
+    <li><span class="c">1</span><h3>ご相談・研修プランの作成</h3><p>業種・職種、困っている業務、これまでの研修を伺い、カリキュラム案と助成の見込みをお出しします。</p><div class="who"><span>当社</span><span>お客様</span></div></li>
+    <li><span class="c">2</span><h3>社内の準備</h3><p>職業能力開発推進者の選任、事業内職業能力開発計画の作成と社内への周知を行います。ひな形をご用意します。</p><div class="who"><span>お客様</span></div></li>
+    <li class="key"><span class="c">3</span><h3>計画届の提出 <em>訓練開始日の6か月前〜1か月前</em></h3><p>職業訓練実施計画届、事業展開等実施計画、対象労働者の一覧、カリキュラムなどを、管轄の労働局へ提出します。</p><div class="who"><span>社会保険労務士 または お客様</span></div></li>
+    <li><span class="c">4</span><h3>研修の実施</h3><p>計画どおりに実施します。出勤簿や賃金台帳など、あとで必要になる記録も、この間にそろえます。研修費は、支給申請までに全額をお支払いいただきます。</p><div class="who"><span>当社（講師）</span><span>お客様</span></div></li>
+    <li class="key"><span class="c">5</span><h3>支給申請 <em>訓練終了日の翌日から2か月以内</em></h3><p>支給申請書、実施状況の報告書、費用を支払ったことがわかる書類などを提出します。</p><div class="who"><span>社会保険労務士 または お客様</span></div></li>
+    <li><span class="c">6</span><h3>審査・入金</h3><p>労働局の審査のあと、助成金が振り込まれます。</p><div class="who"><span>労働局</span></div></li>
+   </ol>
+   <div class="phones rv">
+    <span class="chalknote">お客様の画面（実物）</span>
+    <div class="phone"><div class="view"><img src="docs/img/c-home.png" alt="お客様のマイページ。いまの段階、計画届の提出期限までの日数、いまやることが並んでいる" loading="lazy" width="832" height="2600"></div></div>
+    <div class="phone still"><div class="view"><img src="docs/img/c-money.png" alt="助成金の見込みの画面。経費助成、賃金助成、合計の見込み額と、支給申請の期限が表示されている" loading="lazy" width="832" height="1472"></div></div>
+   </div>
+  </div>
+  <p class="src">出典：厚生労働省「事業展開等リスキリング支援コースのご案内」の手続きの流れ。画面の会社名・人名・金額は架空のものです。</p>
+ </div>
+</section>
+
+<!-- 申請サポート -->
+<section class="sec" id="support">
+ <div class="w">
+  <div class="head rv">
+   <span class="lab">手続きのサポート</span>
+   <h2><span class="nw">書類集めと期限の管理は、</span><span class="nw">専用の画面で。</span></h2>
+   <p>「人材開発支援助成金コンシェルジュ」を使い、研修の設計から、書類集め、期限の管理までを一つの画面で進めます。</p>
+  </div>
+  <div class="sup">
+   <figure class="rv">
+    <div class="shot">
+     <div class="win-bar"><span class="dots"><i></i><i></i><i></i></span><span>研修カリキュラムの作成（実際の画面）</span></div>
+     <div class="view"><img src="docs/img/s-curres.png" alt="研修カリキュラムの作成画面。お客様の要望と過去の研修を入れると、時間割つきの10時間のカリキュラム案が表示される" loading="lazy" width="1249" height="1600"></div>
+    </div>
+    <figcaption class="figcap">ご要望と、これまでに実施した研修を入れると、時間割つきのカリキュラム案ができます。会社名は架空です。</figcaption>
+   </figure>
+   <div class="rv">
+    <ul>
+     <li><i><svg viewBox="0 0 22 22" aria-hidden="true"><rect x="3" y="4" width="16" height="15" rx="2" fill="none" stroke="#0F4C3F" stroke-width="2"/><path d="M3 9h16M8 2v4M14 2v4" stroke="#0F4C3F" stroke-width="2"/></svg></i><div><b>期限は、日程から自動で計算</b><span>訓練の開始日・終了日を入れると、計画届と支給申請の期限が出ます。</span></div></li>
+     <li><i><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M5 3h8l4 4v12H5z" fill="none" stroke="#0F4C3F" stroke-width="2" stroke-linejoin="round"/><path d="M8 12l2.5 2.5L15 10" fill="none" stroke="#CF3F1F" stroke-width="2.2" stroke-linecap="round"/></svg></i><div><b>書類はスマホで撮って送るだけ</b><span>必要な書類と、いまやることが、お客様の画面に順番に出ます。</span></div></li>
+     <li><i><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="8" r="4" fill="none" stroke="#0F4C3F" stroke-width="2"/><path d="M3 20c0-5 4-7 8-7s8 2 8 7" fill="none" stroke="#0F4C3F" stroke-width="2"/></svg></i><div><b>書類の作成・提出は、社会保険労務士へ</b><span>提携する社会保険労務士に引き継ぎます。お客様ご本人が提出することもできます。</span></div></li>
+     <li><i><svg viewBox="0 0 22 22" aria-hidden="true"><rect x="4" y="10" width="14" height="9" rx="2" fill="none" stroke="#0F4C3F" stroke-width="2"/><path d="M7 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="#CF3F1F" stroke-width="2"/></svg></i><div><b>IDやパスワードは預かりません</b><span>GビズIDなどのログイン情報、口座の情報はお預かりしません。</span></div></li>
+    </ul>
+    <p class="law">助成金の申請書類の作成と提出は、社会保険労務士、または事業主ご本人が行います。当社は、研修の設計と実施、書類集めと進行の管理をお手伝いします。</p>
+    <a class="btn line" style="margin-top:16px" href="https://t-suzuki2021.github.io/josei-concierge-demo/" target="_blank" rel="noopener">申請管理の画面を見る（デモ）</a>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 質問 -->
+<section class="sec card" id="faq">
+ <div class="w">
+  <div class="head rv"><span class="lab">よくあるご質問</span><h2><span class="nw">はじめての方から、</span><span class="nw">よくいただく質問です。</span></h2></div>
+  <div class="faq">
+   <details open><summary>助成金は、必ず受け取れますか。</summary><div class="a">いいえ。助成の対象になるかは、計画届と支給申請の内容をもとに、労働局が判断します。当社は、公表されている要領に沿ってカリキュラムを組み、計画届の提出前に社会保険労務士の確認を受ける進め方をおすすめしています。</div></details>
+   <details><summary>研修費はいつ支払い、助成金はいつ入りますか。</summary><div class="a">研修費は、支給申請までに全額をお支払いいただきます。支給申請は、訓練終了日の翌日から2か月以内です。入金は労働局の審査のあとになり、時期は申請の状況によって変わります。資金繰りの計画には、後払いであることを入れておいてください。</div></details>
+   <details><summary>AIを使ったことがない社員でも、ついていけますか。</summary><div class="a">はい。初級1は、仕組みと情報の扱い方から始めます。受講する方の経験を事前に伺い、演習の難しさを調整します。</div></details>
+   <details><summary>どのAIツールを使いますか。</summary><div class="a">御社で使っている、または使う予定のツールに合わせます。研修は特定の製品の操作説明ではなく、業務で使うための手法として組み立てています（既存のアプリの操作方法を覚えるだけの訓練は、助成の対象外です）。</div></details>
+   <details><summary>オンラインやeラーニングでも受けられますか。</summary><div class="a">同時双方向のオンライン研修に対応します。eラーニングの場合は扱いが変わり、経費助成のみ（賃金助成なし）、経費助成の限度額は中小企業で15万円、受講回数は同じ人につき1年度1回までです。</div></details>
+   <details><summary>だれが対象になりますか。業務時間外でもよいですか。</summary><div class="a">対象は、雇用保険の適用事業所の事業主と、そこで働く雇用保険の被保険者です。賃金助成は、所定労働時間内に受講した時間が対象です。詳しい条件は、公式の資料でご確認ください。</div></details>
+   <details><summary>申請の手続きは、代わりにやってもらえますか。</summary><div class="a">申請書類の作成と提出は、社会保険労務士、または事業主ご本人が行います。当社は、研修の設計と実施、必要な書類の案内、期限と進み具合の管理をお手伝いし、提携する社会保険労務士に引き継ぎます。費用は個別にご案内します。</div></details>
+   <details><summary>この制度は、いつまで使えますか。</summary><div class="a">事業展開等リスキリング支援コースは、令和4年度から令和8年度までの期間限定の制度として設けられています。計画届は訓練開始日の1か月前までに必要なので、早めのご相談をおすすめします。今後の扱いは、厚生労働省の公式ページでご確認ください。</div></details>
+  </div>
+ </div>
+</section>
+
+<!-- 参照資料 -->
+<section class="sec" id="refs">
+ <div class="w">
+  <div class="head rv"><span class="lab">参照資料</span><h2>このページの数字の出どころ</h2><p>助成率・助成額・手続きは、下の公式資料をもとにしています。制度は改正されることがあります。お申し込みの前に、最新の内容をご確認ください。</p></div>
+  <div class="refs" id="refList"></div>
+ </div>
+</section>
+
+<!-- 問い合わせ -->
+<section class="sec dark" id="contact">
+ <div class="w contact">
+  <div class="rv">
+   <h2>まずは、御社の職種に合わせた<br><em>研修プランと助成の見込み</em>を<br>無料でお出しします。</h2>
+   <p>業種・職種と、困っている業務をお聞かせください。3回分のカリキュラム案、日程の目安、助成額の見込みをまとめてお渡しします。</p>
+   <div class="cta-row">
+    <a class="btn" href="https://t-suzuki2021.github.io/josei-concierge-demo/lp.html#plan" target="_blank" rel="noopener">研修プランを自分で作ってみる</a>
+    <a class="btn ghost" href="https://t-suzuki2021.github.io/josei-concierge-demo/lp.html#menu" target="_blank" rel="noopener">業種・職種別メニューを見る</a>
+   </div>
+  </div>
+  <div class="cbox rv">
+   <dl>
+    <dt>お電話でのご相談</dt><dd>03-6908-9425</dd>
+    <dt>メールでのご相談</dt><dd class="mail">info@smartcontents.co.jp</dd>
+   </dl>
+   <button class="btn" type="button" id="copyMail">メールアドレスをコピーする</button>
+   <p class="fine" id="copyMsg" aria-live="polite">「AI・DX研修の件」とお伝えください。</p>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="w">
+  <span>株式会社スマートコンテンツ ｜ 人材開発支援助成金（事業展開等リスキリング支援コース）を活用したAI・DX研修</span>
+  <nav aria-label="フッター">
+   <a href="https://t-suzuki2021.github.io/josei-concierge-demo/docs/tokushoho.html" target="_blank" rel="noopener">特定商取引法に基づく表記</a>
+   <a href="https://smartcontents.co.jp/privacy/" target="_blank" rel="noopener">プライバシーポリシー</a>
+   <a href="https://smartcontents.co.jp/company/" target="_blank" rel="noopener">会社概要</a>
+  </nav>
+ </div>
+</footer>
+
+<script>
+(function(){
+'use strict';
+var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+
+/* ---------- 演習画面（3種類） ---------- */
+var MOCK=[
+ '<div class="win"><div class="win-bar"><span class="dots"><i></i><i></i><i></i></span><span>演習：提案書の下書きを作る</span><span class="lv">初級1</span></div>'+
+ '<div class="ex"><div><h4>演習用の題材</h4><div class="box"><ul><li>提案先：サンプル商事（架空・従業員40名）</li><li>課題：見積の回答に2日かかる</li><li>提案：見積作成の手順の見直し</li></ul></div>'+
+ '<h4>受講者が書いた指示文</h4><div class="box prompt">あなたは法人営業の担当者です。<br>下の条件で、提案書の構成案を作ってください。<br>・目的：見積の回答を当日中にする<br>・読み手：先方の部長<br>・出力：見出し5つと、各3行の要点</div></div>'+
+ '<div><h4>AIの下書き</h4><div class="box"><ol><li>現状と課題</li><li>ご提案の概要</li><li>導入の進め方</li><li>費用と効果　<span class="flag">回答時間を80%短縮<small>要確認</small></span></li><li>次のステップ<span class="caret"></span></li></ol></div>'+
+ '<h4>確認のチェック</h4><div class="chk"><span class="on">固有名詞と日付を確かめた</span><span class="on">価格の情報は入力していない</span><span>数値の根拠を確かめた</span></div></div></div>'+
+ '<div class="teacher"><b>講師</b><span>「80%短縮」には根拠がありません。実績の数字に置き換えるか、削りましょう。</span></div></div>',
+
+ '<div class="win"><div class="win-bar"><span class="dots"><i></i><i></i><i></i></span><span>演習：商談・受注データの集計と検算</span><span class="lv">初級2</span></div>'+
+ '<div class="ex"><div><h4>演習用のデータ</h4><table class="tbl"><thead><tr><th>月</th><th>商談</th><th>受注</th><th>受注額</th></tr></thead><tbody>'+
+ '<tr><td>4月</td><td>24</td><td>6</td><td>310万</td></tr><tr><td>5月</td><td>28</td><td>8</td><td>380万</td></tr><tr><td>6月</td><td>30</td><td>5</td><td>250万</td></tr><tr><td>7月</td><td>26</td><td>7</td><td>300万</td></tr></tbody>'+
+ '<tfoot><tr><td>合計</td><td>108</td><td>26</td><td>1,240万</td></tr></tfoot></table></div>'+
+ '<div><h4>AIの集計：月ごとの受注率</h4>'+
+ '<div class="mbar"><span>4月</span><i style="width:83%"></i><b>25%</b></div><div class="mbar"><span>5月</span><i style="width:97%"></i><b>29%</b></div><div class="mbar low"><span>6月</span><i style="width:57%"></i><b>17%</b></div><div class="mbar"><span>7月</span><i style="width:90%"></i><b>27%</b></div>'+
+ '<div class="match"><span>AIの合計 1,240万円</span><span>表計算での検算 1,240万円</span><b>一致</b></div></div></div>'+
+ '<div class="teacher"><b>講師</b><span>6月は商談が最も多いのに、受注率が下がっています。商談の記録から要因を読み取ってみましょう。</span></div></div>',
+
+ '<div class="win"><div class="win-bar"><span class="dots"><i></i><i></i><i></i></span><span>演習：商談の記録から次の提案までの流れを設計する</span><span class="lv">中級</span></div>'+
+ '<div class="flowx"><div class="node io"><b class="n">1</b><small>入力</small><br>商談の録音・メモ</div><div class="node ai"><b class="n">2</b><small>AIに任せる</small><br>文字起こしと要約</div><div class="node hm"><b class="n">3</b><small>人が確認</small><br>担当者が内容を確かめる</div><div class="node ai"><b class="n">4</b><small>AIに任せる</small><br>次回の提案の下書き</div><div class="node hm"><b class="n">5</b><small>人が確認</small><br>上長が承認する</div><div class="node io"><b class="n">6</b><small>出力</small><br>お客様へ送付</div></div>'+
+ '<div class="teacher"><b>講師</b><span>金額と納期を含む文は、必ず人が確認する位置に置きます。例外が起きたときの戻り先も書きましょう。</span></div></div>'
+];
+$$('[data-mock]').forEach(function(el){el.innerHTML=MOCK[+el.getAttribute('data-mock')]});
+
+/* 導入部：3つの画面を切り替える */
+(function(){
+ var show=$('#heroShow'),tabs=$$('.hero-tabs button'),cur=0,timer=null,auto=!RM;
+ function set(i,user){cur=i;show.innerHTML=MOCK[i];tabs.forEach(function(b,k){b.setAttribute('aria-selected',k===i?'true':'false');b.classList.remove('auto');if(k===i&&auto&&!user){void b.offsetWidth;b.classList.add('auto')}});}
+ function next(){set((cur+1)%MOCK.length);}
+ tabs.forEach(function(b,k){b.addEventListener('click',function(){auto=false;clearInterval(timer);set(k,true)})});
+ set(0);
+ if(auto)timer=setInterval(function(){if(!document.hidden)next()},7000);
+})();
+
+/* ---------- 流れる職種名 ---------- */
+(function(){
+ var J=['施工管理','積算・見積','工事事務','生産管理','品質管理','設備保全','技術営業','店舗運営・販売','仕入・在庫管理','EC運営','医療事務','看護職','介護職員','ケアマネジャー','配車・運行管理','倉庫管理','物流事務','賃貸仲介','物件管理','売買仲介','飲食店の店舗運営','宿泊のフロント','商品企画','システム開発','ITサポート','Webディレクター','会計・税務スタッフ','労務手続きスタッフ','保険代理店の営業','講師','教務・事務','営業','経理・財務','人事・労務','総務','マーケティング・広報','カスタマーサポート'];
+ var h=J.map(function(n){return '<span>'+esc(n)+'</span>'}).join('');
+ $('#tick').innerHTML=h+h;
+})();
+
+/* ---------- 職種別 ---------- */
+var JOBS=[
+ {n:'営業',ind:'全業種',who:'顧客への提案と商談',doc:['提案書','商談の報告','お客様へのメール'],data:['商談・受注のデータ','顧客ごとの売上'],check:'見積と契約内容',flow:'商談の記録から次の提案までの流れ'},
+ {n:'経理・財務',ind:'全業種',who:'請求・支払い・決算の業務',doc:['月次の報告資料','取引先への連絡文','経費精算の確認の文面'],data:['試算表・予算実績のデータ','売掛金・買掛金のデータ'],check:'請求書と入金・支払いの記録',flow:'請求書の受け取りから支払いまでの処理'},
+ {n:'人事・労務',ind:'全業種',who:'採用・労務管理・人事制度の運用',doc:['求人票・募集の文面','従業員への案内文','面接の記録'],data:['勤怠と残業のデータ','採用の応募データ'],check:'勤怠と給与の記録',flow:'応募の受け付けから面接の調整まで'},
+ {n:'施工管理',ind:'建設業',who:'現場の工程・品質・安全の管理',doc:['施工計画書','作業日報','安全書類'],data:['工程表と出来高','実行予算と原価'],check:'図面と数量表',flow:'日報から週報・月報への集計'},
+ {n:'生産管理',ind:'製造業',who:'生産計画と進捗・在庫の管理',doc:['生産計画の説明資料','作業指示書','納期回答の連絡文'],data:['生産実績と稼働率','在庫と部品の発注データ'],check:'受注データと生産計画',flow:'受注から生産指示までの処理'},
+ {n:'店舗運営・販売',ind:'卸売・小売業',who:'店頭での販売と売場づくり',doc:['販促POP・売場の案内文','商品の説明文','日々の店舗報告'],data:['売上と客数のデータ','曜日・天候別の売れ行き'],check:'発注データと納品書',flow:'日々の売上報告から週次の振り返りまで'},
+ {n:'介護職員',ind:'介護・福祉',who:'利用者の日常生活の支援と記録',doc:['介護記録','ヒヤリハット報告書','家族への連絡文'],data:['食事・排せつ・バイタルの記録','事故・ヒヤリハットの記録'],check:'ケアプランと実施記録',flow:'記録の入力から申し送りまでの流れ'},
+ {n:'医療事務',ind:'医療',who:'受付・会計・レセプト業務',doc:['患者さんへのお知らせ文','院内の掲示物','返戻・査定の確認資料'],data:['患者数と診療報酬のデータ','予約のデータ'],check:'レセプトとカルテの記載',flow:'予約の受け付けから来院前の連絡まで'},
+ {n:'賃貸仲介',ind:'不動産業',who:'物件の紹介と契約の手続き',doc:['物件の紹介文・広告文','重要事項説明の準備資料','お客様への提案メール'],data:['問い合わせと成約のデータ','周辺の賃料相場のデータ'],check:'物件情報と広告の表示',flow:'問い合わせから内見予約までの流れ'}
+];
+(function(){
+ var tabs=$('#jobTabs'),panel=$('#jobPanel');
+ tabs.innerHTML=JOBS.map(function(j,i){return '<button role="tab" id="jt'+i+'" aria-selected="'+(i===0)+'" data-j="'+i+'">'+esc(j.n)+'<small>'+esc(j.ind)+'</small></button>'}).join('');
+ function render(i){var j=JOBS[i];
+  panel.innerHTML='<div class="l"><h3>'+esc(j.n)+'</h3><p class="who">'+esc(j.ind)+' ｜ '+esc(j.who)+'</p>'+
+   '<h4>題材にする書類</h4><div class="chips">'+j.doc.map(function(d){return '<span>'+esc(d)+'</span>'}).join('')+'</div>'+
+   '<h4>題材にするデータ</h4><div class="chips">'+j.data.map(function(d){return '<span>'+esc(d)+'</span>'}).join('')+'</div>'+
+   '<h4>3回の研修</h4><div class="sets"><div><b>初級1</b><span>'+esc(j.n)+'の文書業務を効率化する</span><span class="num">10h</span></div><div><b>初級2</b><span>'+esc(j.n)+'のデータと記録を活用する</span><span class="num">10h</span></div><div><b>中級</b><span>'+esc(j.n)+'の業務の流れを自動化する</span><span class="num">10h</span></div></div></div>'+
+   '<div><h4 style="margin-top:0">受講後にできるようになること</h4><ul class="can">'+
+   '<li><i>文書</i><span><b>'+esc(j.doc[0])+'・'+esc(j.doc[1])+'</b>を、AIの下書きから仕上げられる。事実と数値を確かめる手順も身につく。</span></li>'+
+   '<li><i>データ</i><span><b>'+esc(j.data[0])+'</b>をAIで集計・整理し、検算したうえで報告にまとめられる。</span></li>'+
+   '<li><i>照合</i><span><b>'+esc(j.check)+'</b>の食い違いをAIで洗い出し、人が確認する手順を組める。</span></li>'+
+   '<li><i>自動化</i><span><b>'+esc(j.flow)+'</b>を分解し、AIに任せる部分と人が確認する部分を設計できる。</span></li></ul></div>';
+  panel.setAttribute('aria-labelledby','jt'+i);
+  $$('button',tabs).forEach(function(b,k){b.setAttribute('aria-selected',k===i?'true':'false')});
+ }
+ tabs.addEventListener('click',function(e){var b=e.target.closest('button');if(b)render(+b.getAttribute('data-j'))});
+ render(0);
+})();
+
+/* ---------- 試算 ---------- */
+(function(){
+ var f=function(id){return document.getElementById(id)};
+ function man(v){var m=v/10000;return (Math.round(m*10)/10).toLocaleString('ja-JP',{maximumFractionDigits:1})}
+ function calc(){
+  var big=f('szL').checked,n=Math.max(1,Math.min(500,parseInt(f('sN').value,10)||1)),sets=+f('sSets').value,fee=Math.max(0,parseInt(f('sFee').value,10)||0);
+  var rate=big?.6:.75,cap=big?200000:300000,wage=big?500:1000,hours=sets*10;
+  var per=Math.min(fee*rate,cap),total=fee*n*sets,exp=per*n*sets,wg=wage*hours*n,net=total-exp;
+  f('oFee').textContent=man(total);f('oFeeNote').textContent=n+'人 × '+sets+'回 × '+fee.toLocaleString('ja-JP')+'円';
+  f('oExp').textContent=man(exp);f('oExpNote').textContent='研修費の'+(rate*100)+'%'+(fee*rate>cap?'（1人1回 '+(cap/10000)+'万円が上限）':'');
+  f('oWage').textContent=man(wg);f('oWageNote').textContent=n+'人 × '+hours+'時間 × '+wage.toLocaleString('ja-JP')+'円';
+  f('oNet').textContent=man(net);
+  var pa=total?exp/total*100:0;f('vA').style.width=pa+'%';f('vB').style.width=(100-pa)+'%';
+  var min=+f('sMin').value,pay=Math.max(0,parseInt(f('sPay').value,10)||0),hr=n*min/60*20*12;
+  f('oHr').textContent=Math.round(hr).toLocaleString('ja-JP');f('oYen').textContent=man(hr*pay);
+ }
+ ['szS','szL','sN','sSets','sFee','sMin','sPay'].forEach(function(id){f(id).addEventListener('input',calc);f(id).addEventListener('change',calc)});
+ calc();
+})();
+
+/* ---------- 参照資料 ---------- */
+(function(){
+ var R=[
+  ['厚生労働省｜人材開発支援助成金（公式ページ）','制度の全体、様式、最新のお知らせ','https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/koyou/kyufukin/d01-1.html'],
+  ['事業展開等リスキリング支援コースのご案内（概要・令和8年4月8日版）','助成率・助成額・限度額、手続きの流れ','https://www.mhlw.go.jp/content/11800000/001687619.pdf'],
+  ['事業展開等リスキリング支援コースのご案内（詳細版・令和8年8月3日版）','対象になる訓練、必要な書類、数え方の詳細','https://www.mhlw.go.jp/content/11800000/001731978.pdf'],
+  ['令和8年8月3日からの変更点について','対象とならない訓練、受講回数の上限','https://www.mhlw.go.jp/content/11800000/001731966.pdf'],
+  ['支給要領（令和8年8月3日版）','支給の要件と経過措置','https://www.mhlw.go.jp/content/11800000/001731981.pdf'],
+  ['各都道府県労働局の助成金申請窓口','提出先・問い合わせ先','https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/koyou/kyufukin/toiawase2.html'],
+  ['帝国データバンク｜生成AIに関する企業の動向調査（2026年3月）','活用している企業の割合、効果、懸念','https://www.tdb.co.jp/report/economic/20260514-genai/'],
+  ['総務省｜令和8年版 情報通信白書（生成AIの活用方針等）','活用方針を定めた企業の割合','https://www.soumu.go.jp/johotsusintokei/whitepaper/ja/r08/html/nd121110.html']
+ ];
+ $('#refList').innerHTML=R.map(function(r){return '<a href="'+r[2]+'" target="_blank" rel="noopener"><span>'+esc(r[0])+'<small>'+esc(r[1])+'</small></span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3L4 12" fill="none" stroke="#0F4C3F" stroke-width="2" stroke-linecap="round"/></svg></a>'}).join('');
+})();
+
+/* ---------- メールのコピー ---------- */
+$('#copyMail').addEventListener('click',function(){
+ var msg=$('#copyMsg'),t='info@smartcontents.co.jp';
+ function ng(){var r=document.createRange();r.selectNodeContents($('.cbox dd.mail'));var s=getSelection();s.removeAllRanges();s.addRange(r);msg.textContent='アドレスを選択しました。コピーしてお使いください。'}
+ try{navigator.clipboard.writeText(t).then(function(){msg.textContent='コピーしました。メールの宛先に貼り付けてください。'},ng)}catch(e){ng()}
+});
+
+/* ---------- 画面に入ったときの動き ---------- */
+(function(){
+ if(!('IntersectionObserver' in window)||RM){$$('.rv').forEach(function(e){e.classList.add('in')});return;}
+ var vh=window.innerHeight;
+ $$('[data-bars]').forEach(function(e){if(e.getBoundingClientRect().top>vh*.9)e.classList.add('pre')});
+ var io=new IntersectionObserver(function(es){es.forEach(function(en){if(!en.isIntersecting)return;var el=en.target;io.unobserve(el);el.classList.add('in');el.classList.remove('pre');
+  $$('[data-count]',el).forEach(function(c){var to=parseFloat(c.getAttribute('data-count')),dec=+c.getAttribute('data-dec')||0,t0=null;
+   function step(ts){if(!t0)t0=ts;var p=Math.min(1,(ts-t0)/900),e=1-Math.pow(1-p,3);c.textContent=(to*e).toFixed(dec);if(p<1)requestAnimationFrame(step);else c.textContent=to.toFixed(dec)}
+   requestAnimationFrame(step)});
+ })},{threshold:.15});
+ $$('.rv').forEach(function(e){if(e.getBoundingClientRect().top<vh*.92){e.classList.add('in')}else io.observe(e)});
+})();
+
+/* ---------- 背景：右上がりの線がゆっくり流れる ---------- */
+function flow(cv,lines,fade){
+ var c=cv.getContext('2d');if(!c)return;var w=0,h=0,t=Math.random()*50,last=0,on=true,vis=true;
+ function size(){var d=Math.min(window.devicePixelRatio||1,2);w=cv.clientWidth;h=cv.clientHeight;cv.width=Math.max(1,w*d);cv.height=Math.max(1,h*d);c.setTransform(d,0,0,d,0,0)}
+ function yy(l,i,u){return h*(l.y-l.rise*u)+Math.sin(u*l.f1+t*l.s1+i*1.7)*l.a1+Math.sin(u*l.f2-t*l.s2+i*.9)*l.a2}
+ function draw(){c.clearRect(0,0,w,h);
+  lines.forEach(function(l,i){c.beginPath();for(var x=-20;x<=w+20;x+=14){var y=yy(l,i,x/w);if(x===-20)c.moveTo(x,y);else c.lineTo(x,y)}
+   c.strokeStyle=l.c;c.lineWidth=l.w;c.setLineDash(l.dash||[]);c.lineCap='round';c.stroke();c.setLineDash([]);
+   for(var k=0;k<l.dots;k++){var u=((t*l.v+k/l.dots)%1+1)%1,px=u*w,py=yy(l,i,u);c.beginPath();c.arc(px,py,l.r,0,6.283);c.fillStyle=l.dc;c.fill();
+    if(l.ring){c.beginPath();c.arc(px,py,l.r+5,0,6.283);c.strokeStyle=l.c;c.lineWidth=1;c.stroke()}}});
+  if(fade){var g=c.createLinearGradient(0,0,w,0);g.addColorStop(0,fade);g.addColorStop(.55,'rgba(0,0,0,0)');c.globalCompositeOperation='destination-out';c.fillStyle=g;c.fillRect(0,0,w,h);c.globalCompositeOperation='source-over'}}
+ function loop(ts){if(!on)return;requestAnimationFrame(loop);if(!vis||document.hidden||ts-last<33)return;t+=Math.min(.05,(ts-last)/1000)*.55;last=ts;draw()}
+ size();draw();window.addEventListener('resize',function(){size();draw()});
+ if(RM)return;
+ if('IntersectionObserver' in window&&cv.id==='herobg'){new IntersectionObserver(function(e){vis=e[0].isIntersecting}).observe(cv)}
+ requestAnimationFrame(loop);
+}
+flow($('#herobg'),[
+ {y:.92,rise:.50,f1:5,f2:11,s1:.5,s2:.8,a1:26,a2:9,c:'rgba(255,229,94,.55)',w:2.4,dots:3,v:.035,r:4,dc:'#FFE55E',ring:true},
+ {y:.99,rise:.30,f1:4,f2:9,s1:.4,s2:.6,a1:20,a2:8,c:'rgba(243,246,239,.30)',w:1.8,dots:2,v:.028,r:3,dc:'rgba(243,246,239,.9)',dash:[10,9]},
+ {y:.70,rise:.36,f1:6,f2:13,s1:.35,s2:.7,a1:18,a2:7,c:'rgba(243,246,239,.16)',w:1.4,dots:2,v:.022,r:2.5,dc:'rgba(243,246,239,.7)'},
+ {y:1.08,rise:.20,f1:3,f2:8,s1:.3,s2:.5,a1:16,a2:6,c:'rgba(243,246,239,.12)',w:1.2,dots:0,v:0,r:0,dc:'#fff',dash:[3,8]}
+],'rgba(0,0,0,.75)');
+flow($('#pagebg'),[
+ {y:.86,rise:.46,f1:4,f2:10,s1:.35,s2:.6,a1:34,a2:12,c:'rgba(15,76,63,.16)',w:2,dots:3,v:.02,r:4,dc:'rgba(15,76,63,.45)',ring:true},
+ {y:.98,rise:.30,f1:5,f2:12,s1:.3,s2:.5,a1:26,a2:10,c:'rgba(207,63,31,.16)',w:1.6,dots:2,v:.016,r:3.5,dc:'rgba(207,63,31,.5)',dash:[10,9]},
+ {y:.60,rise:.34,f1:6,f2:9,s1:.25,s2:.45,a1:22,a2:9,c:'rgba(242,183,53,.34)',w:1.8,dots:2,v:.024,r:3,dc:'rgba(242,183,53,.9)'},
+ {y:1.12,rise:.22,f1:3,f2:7,s1:.2,s2:.4,a1:20,a2:8,c:'rgba(15,76,63,.10)',w:1.2,dots:0,v:0,r:0,dc:'#000',dash:[3,8]}
+]);
+})();
+</script>
+
+</body>
+</html>
