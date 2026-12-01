@@ -48,7 +48,7 @@ img{display:block;max-width:100%;height:auto}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;min-width:0}
 .brand i{flex:none;width:34px;height:34px;border-radius:8px;background:var(--board);display:grid;place-items:center}
 .brand i svg{width:20px;height:20px}
-.brand b{display:block;font-size:14px;font-weight:900;line-height:1.2;white-space:nowrap}
+.brand b{display:block;font-size:clamp(14px,3.9vw,17px);font-weight:900;line-height:1.25;color:var(--board)}
 .brand small{display:block;font-size:12px;font-weight:700;color:var(--board);line-height:1.35;white-space:nowrap}
 .perk{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin-top:18px;padding:7px 14px 7px 8px;border:1.5px dashed var(--marker);border-radius:6px;color:#fff;font-weight:700;font-size:14.5px;line-height:1.5;text-decoration:none}
 .perk b{background:var(--marker);color:var(--ink);font-size:12px;font-weight:900;padding:1px 10px;border-radius:3px;white-space:nowrap}
@@ -543,9 +543,9 @@ footer nav{display:flex;flex-wrap:wrap;gap:4px 18px}
 
 <header class="top">
  <div class="w top-in">
-  <a class="brand" href="#top" aria-label="スマートコンテンツ 実践できる！ AI・DX研修2026">
+  <a class="brand" href="#top" aria-label="実践できる！ AI・DX研修2026">
    <i><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 15l4.5-5 3.5 3L17 5" fill="none" stroke="#FFE55E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="17" cy="5" r="1.8" fill="#fff"/></svg></i>
-   <span><b>スマートコンテンツ</b><small>実践できる！ AI・DX研修2026</small></span>
+   <span><b><span class="nw">実践できる！</span> <span class="nw">AI・DX研修2026</span></b></span>
   </a>
   <nav aria-label="ページ内">
    <a href="#why">なぜ今</a><a href="#jobs">職種別の内容</a><a href="#screens">研修の画面</a><a href="#josei">助成金</a><a href="#flow">進め方</a><a href="#faq">質問</a>
