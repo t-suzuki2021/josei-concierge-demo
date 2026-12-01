@@ -217,6 +217,14 @@ img{display:block;max-width:100%;height:auto}
 .worry{background:var(--card);border:1px solid var(--line);border-radius:8px 8px 8px 0;padding:18px 20px 18px 50px;position:relative;font-weight:700;line-height:1.7;min-width:0}
 .worry::before{content:"";position:absolute;left:18px;top:22px;width:20px;height:20px;border:2px solid var(--board);border-radius:4px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M4 10.5l4 4L16.5 5' fill='none' stroke='%23CF3F1F' stroke-width='3'/%3E%3C/svg%3E") center/contain}
 .worry small{display:block;font-weight:500;color:var(--muted);font-size:13px;margin-top:4px;line-height:1.7}
+.worry{padding:0;overflow:hidden;display:flex;flex-direction:column;border-radius:8px}
+.worry::before{display:none}
+.wi{background:#EAF3EE;border-bottom:1px solid var(--line)}
+.wi svg{display:block;width:100%;height:auto}
+.wi text{font-family:var(--jp)}
+.wt{position:relative;padding:16px 20px 18px 50px}
+.wt::before{content:"";position:absolute;left:18px;top:20px;width:20px;height:20px;border:2px solid var(--board);border-radius:4px;background:#fff}
+.wt::after{content:"";position:absolute;left:25px;top:20px;width:8px;height:14px;border-right:3.5px solid var(--red);border-bottom:3.5px solid var(--red);transform:rotate(42deg)}
 .answer{margin-top:28px;text-align:center;font-size:clamp(19px,2.4vw,26px);font-weight:900;line-height:1.6}
 .answer::before{content:"";display:block;width:2px;height:34px;background:var(--ink);margin:0 auto 12px}
 @media (max-width:860px){.worries{grid-template-columns:minmax(0,1fr)}}
@@ -678,12 +686,64 @@ footer nav{display:flex;flex-wrap:wrap;gap:4px 18px}
    <h2>こんなこと、ありませんか。</h2>
   </div>
   <div class="worries">
-   <div class="worry rv">AIのツールは契約した。でも、使っているのは一部の社員だけ。<small>使い方は各自に任せたまま。</small></div>
-   <div class="worry rv">社員が、お客様の情報をAIに入れてしまわないか心配。<small>ルールがなく、判断が人によって違う。</small></div>
-   <div class="worry rv">AIの研修を受けさせたが、仕事は変わらなかった。<small>一般的な話ばかりで、自分の業務に結びつかなかった。</small></div>
-   <div class="worry rv">人が採れない。いまの人数で、仕事を回す方法を探している。<small>書類・報告・集計に時間を取られている。</small></div>
-   <div class="worry rv">研修に出す費用と、その間の人件費が重い。<small>全員に受けさせる余裕がない。</small></div>
-   <div class="worry rv">助成金は使いたいが、手続きが難しそうで手が出ない。<small>期限や書類が多く、本業の時間が取られそう。</small></div>
+   <div class="worry rv"><div class="wi"><svg viewBox="0 0 320 150" role="img" aria-label="5人のうち1人だけがAIを使っている様子">
+     <rect x="18" y="106" width="284" height="8" rx="2" fill="#C9D6CF"/>
+     <g fill="#B9C4BE"><circle cx="50" cy="60" r="11"/><path d="M32 106a18 30 0 0 1 36 0z"/><circle cx="105" cy="60" r="11"/><path d="M87 106a18 30 0 0 1 36 0z"/><circle cx="215" cy="60" r="11"/><path d="M197 106a18 30 0 0 1 36 0z"/><circle cx="270" cy="60" r="11"/><path d="M252 106a18 30 0 0 1 36 0z"/></g>
+     <g fill="#8FA097"><rect x="37" y="101" width="26" height="5" rx="1.5"/><rect x="92" y="101" width="26" height="5" rx="1.5"/><rect x="202" y="101" width="26" height="5" rx="1.5"/><rect x="257" y="101" width="26" height="5" rx="1.5"/></g>
+     <g font-size="17" font-weight="900" fill="#8FA097" text-anchor="middle"><text x="50" y="40">？</text><text x="105" y="40">…</text><text x="215" y="40">…</text><text x="270" y="40">？</text></g>
+     <circle cx="160" cy="60" r="11" fill="#0F4C3F"/><path d="M142 106a18 30 0 0 1 36 0z" fill="#0F4C3F"/>
+     <rect x="143" y="83" width="34" height="23" rx="3" fill="#15231E"/><rect x="146" y="86" width="28" height="17" rx="1.5" fill="#FFE55E"/>
+     <path d="M160 34V20M141 39l-9-10M179 39l9-10" stroke="#F2B735" stroke-width="3.5" stroke-linecap="round"/>
+    </svg></div><p class="wt">AIのツールは契約した。でも、使っているのは一部の社員だけ。<small>使い方は各自に任せたまま。</small></p></div>
+   <div class="worry rv"><div class="wi"><svg viewBox="0 0 320 150" role="img" aria-label="顧客の情報が、生成AIの入力欄に入れられそうになっている様子">
+     <rect x="34" y="28" width="84" height="96" rx="5" fill="#fff" stroke="#15231E" stroke-width="2.5"/>
+     <rect x="44" y="38" width="64" height="20" rx="3" fill="#CF3F1F"/><text x="76" y="52.5" text-anchor="middle" font-size="12" font-weight="900" fill="#fff">顧客情報</text>
+     <g fill="#B9C4BE"><circle cx="54" cy="77" r="7"/><rect x="68" y="71" width="38" height="4" rx="2"/><rect x="68" y="80" width="26" height="4" rx="2"/><rect x="46" y="95" width="60" height="4" rx="2"/><rect x="46" y="104" width="60" height="4" rx="2"/><rect x="46" y="113" width="40" height="4" rx="2"/></g>
+     <path d="M127 80h40" stroke="#CF3F1F" stroke-width="4.5" stroke-dasharray="7 7" stroke-linecap="round" fill="none"/><path d="M166 67l18 13-18 13z" fill="#CF3F1F"/>
+     <path d="M152 20l18 31h-36z" fill="#F2B735" stroke="#15231E" stroke-width="2.5" stroke-linejoin="round"/><text x="152" y="46" text-anchor="middle" font-size="18" font-weight="900" fill="#15231E">!</text>
+     <rect x="192" y="30" width="100" height="92" rx="7" fill="#fff" stroke="#0F4C3F" stroke-width="2.5"/><path d="M192 37a7 7 0 0 1 7-7h86a7 7 0 0 1 7 7v13h-100z" fill="#0F4C3F"/><text x="242" y="45" text-anchor="middle" font-size="12" font-weight="900" fill="#fff">生成AI</text>
+     <rect x="202" y="60" width="50" height="10" rx="5" fill="#CFE5DA"/><rect x="232" y="76" width="50" height="10" rx="5" fill="#D3DDD8"/>
+     <rect x="202" y="98" width="80" height="16" rx="8" fill="#fff" stroke="#8FA097" stroke-width="1.5"/><circle cx="273" cy="106" r="5" fill="#0F4C3F"/>
+    </svg></div><p class="wt">社員が、お客様の情報をAIに入れてしまわないか心配。<small>ルールがなく、判断が人によって違う。</small></p></div>
+   <div class="worry rv"><div class="wi"><svg viewBox="0 0 320 150" role="img" aria-label="研修で聞いた一般的な話と、いつもの仕事が結びついていない様子">
+     <path d="M52 92l-9 32M112 92l9 32" stroke="#15231E" stroke-width="2.5" stroke-linecap="round"/>
+     <rect x="26" y="22" width="112" height="70" rx="4" fill="#fff" stroke="#15231E" stroke-width="2.5"/>
+     <text x="82" y="46" text-anchor="middle" font-size="14" font-weight="900" fill="#0F4C3F">AIとは？</text>
+     <g fill="none" stroke="#8FA097" stroke-width="2.5"><circle cx="56" cy="68" r="9"/><circle cx="82" cy="68" r="9"/><circle cx="108" cy="68" r="9"/><path d="M65 68h8M91 68h8"/></g>
+     <path d="M149 64h20" stroke="#8FA097" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="6 7"/>
+     <path d="M177 52l18 24M195 52l-18 24" stroke="#CF3F1F" stroke-width="5.5" stroke-linecap="round"/>
+     <rect x="206" y="112" width="98" height="7" rx="2" fill="#C9D6CF"/>
+     <circle cx="232" cy="66" r="11" fill="#B9C4BE"/><path d="M214 112a18 30 0 0 1 36 0z" fill="#B9C4BE"/>
+     <g fill="#fff" stroke="#15231E" stroke-width="2"><rect x="262" y="100" width="34" height="12"/><rect x="265" y="88" width="34" height="12"/><rect x="261" y="76" width="34" height="12"/><rect x="264" y="64" width="34" height="12"/><rect x="262" y="52" width="34" height="12"/></g>
+     <text x="255" y="139" text-anchor="middle" font-size="12" font-weight="900" fill="#15231E">仕事はそのまま</text>
+    </svg></div><p class="wt">AIの研修を受けさせたが、仕事は変わらなかった。<small>一般的な話ばかりで、自分の業務に結びつかなかった。</small></p></div>
+   <div class="worry rv"><div class="wi"><svg viewBox="0 0 320 150" role="img" aria-label="空いた席が2つあり、1人が書類の山を抱えている様子">
+     <rect x="18" y="106" width="284" height="8" rx="2" fill="#C9D6CF"/>
+     <g fill="#fff" stroke="#15231E" stroke-width="2"><rect x="24" y="94" width="34" height="12"/><rect x="27" y="82" width="34" height="12"/><rect x="23" y="70" width="34" height="12"/><rect x="26" y="58" width="34" height="12"/><rect x="24" y="46" width="34" height="12"/><rect x="27" y="34" width="34" height="12"/></g>
+     <circle cx="92" cy="60" r="11" fill="#0F4C3F"/><path d="M74 106a18 30 0 0 1 36 0z" fill="#0F4C3F"/>
+     <path d="M112 40q6 9 0 13q-6-4 0-13zM124 54q5 7 0 10q-5-3 0-10z" fill="#7FB0CC"/>
+     <g fill="none" stroke="#8FA097" stroke-width="2.5" stroke-dasharray="5 5"><circle cx="184" cy="60" r="11"/><path d="M166 106a18 30 0 0 1 36 0z"/><circle cx="258" cy="60" r="11"/><path d="M240 106a18 30 0 0 1 36 0z"/></g>
+     <rect x="158" y="16" width="52" height="21" rx="4" fill="#F2B735"/><rect x="232" y="16" width="52" height="21" rx="4" fill="#F2B735"/>
+     <g font-size="12" font-weight="900" fill="#15231E" text-anchor="middle"><text x="184" y="31">募集中</text><text x="258" y="31">募集中</text></g>
+    </svg></div><p class="wt">人が採れない。いまの人数で、仕事を回す方法を探している。<small>書類・報告・集計に時間を取られている。</small></p></div>
+   <div class="worry rv"><div class="wi"><svg viewBox="0 0 320 150" role="img" aria-label="研修費と、研修中の人件費という2つの重りを、1人で支えている様子">
+     <path d="M88 145h144" stroke="#C9D6CF" stroke-width="4" stroke-linecap="round"/>
+     <rect x="74" y="10" width="172" height="32" rx="4" fill="#F2B735"/><text x="160" y="31" text-anchor="middle" font-size="14" font-weight="900" fill="#15231E">研修中の人件費</text>
+     <rect x="96" y="44" width="128" height="32" rx="4" fill="#CF3F1F"/><text x="160" y="65" text-anchor="middle" font-size="14" font-weight="900" fill="#fff">研修費</text>
+     <path d="M146 124L120 80M174 124l26-44" stroke="#0F4C3F" stroke-width="8" stroke-linecap="round"/>
+     <circle cx="160" cy="99" r="11" fill="#0F4C3F"/><path d="M142 144a18 30 0 0 1 36 0z" fill="#0F4C3F"/>
+     <path d="M100 100l-13-5M98 113H84M220 100l13-5M222 113h14" stroke="#8FA097" stroke-width="2.5" stroke-linecap="round"/>
+     <path d="M58 30v22M51 45l7 8 7-8M262 30v22M255 45l7 8 7-8" fill="none" stroke="#15231E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg></div><p class="wt">研修に出す費用と、その間の人件費が重い。<small>全員に受けさせる余裕がない。</small></p></div>
+   <div class="worry rv"><div class="wi"><svg viewBox="0 0 320 150" role="img" aria-label="提出期限のカレンダーと、重なった申請書類を前に、迷っている様子">
+     <rect x="30" y="34" width="92" height="88" rx="6" fill="#fff" stroke="#15231E" stroke-width="2.5"/><path d="M30 40a6 6 0 0 1 6-6h80a6 6 0 0 1 6 6v15h-92z" fill="#CF3F1F"/><text x="76" y="50" text-anchor="middle" font-size="12" font-weight="900" fill="#fff">提出期限</text>
+     <path d="M52 27v13M100 27v13" stroke="#15231E" stroke-width="3.5" stroke-linecap="round"/>
+     <g fill="#D3DDD8"><rect x="42" y="64" width="10" height="10" rx="2"/><rect x="62" y="64" width="10" height="10" rx="2"/><rect x="82" y="64" width="10" height="10" rx="2"/><rect x="102" y="64" width="10" height="10" rx="2"/><rect x="42" y="83" width="10" height="10" rx="2"/><rect x="62" y="83" width="10" height="10" rx="2"/><rect x="102" y="83" width="10" height="10" rx="2"/><rect x="42" y="102" width="10" height="10" rx="2"/><rect x="62" y="102" width="10" height="10" rx="2"/><rect x="82" y="102" width="10" height="10" rx="2"/></g>
+     <rect x="82" y="83" width="10" height="10" rx="2" fill="#CF3F1F"/><circle cx="87" cy="88" r="12" fill="none" stroke="#CF3F1F" stroke-width="3"/>
+     <g stroke="#15231E" stroke-width="2.5" fill="#fff"><rect x="148" y="40" width="58" height="78" rx="3" transform="rotate(-11 177 79)"/><rect x="160" y="40" width="58" height="78" rx="3" transform="rotate(1 189 79)"/><rect x="172" y="42" width="58" height="78" rx="3" transform="rotate(12 201 81)"/></g>
+     <g transform="rotate(12 201 81)"><g fill="#B9C4BE"><rect x="181" y="54" width="40" height="4" rx="2"/><rect x="181" y="65" width="40" height="4" rx="2"/><rect x="181" y="76" width="28" height="4" rx="2"/></g><rect x="181" y="96" width="20" height="12" rx="2" fill="#F2B735"/></g>
+     <text x="275" y="100" text-anchor="middle" font-size="70" font-weight="900" fill="#0F4C3F">?</text>
+    </svg></div><p class="wt">助成金は使いたいが、手続きが難しそうで手が出ない。<small>期限や書類が多く、本業の時間が取られそう。</small></p></div>
   </div>
   <p class="answer rv">この研修は、<span class="mk">その6つに答えるために</span>組み立てています。</p>
  </div>
