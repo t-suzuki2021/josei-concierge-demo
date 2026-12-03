@@ -608,6 +608,10 @@ img{display:block;max-width:100%;height:auto}
 .clinks a{color:#fff;text-underline-offset:3px}
 @media (max-width:560px){.cks{grid-template-columns:minmax(0,1fr)}.cform{padding:22px 16px}.two.stk{grid-template-columns:minmax(0,1fr);gap:0}}
 .dark .cform .src{color:var(--muted)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.cdone.ok{border-color:var(--ok);background:#EAF6F0}
+.cdone.ok h4{color:var(--ok)}
+.cform .btn[disabled]{opacity:.6;cursor:default;transform:none}
 @media (max-width:860px){.contact{grid-template-columns:minmax(0,1fr)}}
 footer{background:var(--ink);color:#C9D4CE;font-size:12.5px;padding-block:26px;line-height:1.9}
 footer .w{display:flex;flex-wrap:wrap;gap:6px 22px;justify-content:space-between}
@@ -1386,16 +1390,21 @@ footer nav{display:flex;flex-wrap:wrap;gap:4px 18px}
     </div>
     <div class="fld"><label for="cMsg">くわしい内容 <small>（任意）</small></label><textarea id="cMsg" placeholder="例：営業と経理の計8人に受けさせたい。見積書の作成に時間がかかっている。"></textarea></div>
     <label class="agree" for="cAgree"><input type="checkbox" id="cAgree" required><span><a href="https://smartcontents.co.jp/privacy/" target="_blank" rel="noopener">プライバシーポリシー</a>に同意します。<span class="req">必須</span></span></label>
+    <div class="hp" aria-hidden="true"><label for="cWeb">この欄は空のままにしてください</label><input id="cWeb" type="text" tabindex="-1" autocomplete="off"></div>
     <p class="cerr" id="cErr" role="alert" hidden></p>
-    <button class="btn" type="submit">入力した内容を確認する</button>
+    <button class="btn" type="submit" id="cBtn">入力した内容を確認する</button>
+    <div class="cdone ok" id="cOk" hidden>
+     <h4>送信しました</h4>
+     <p>お問い合わせを受け付けました。研修事業部の担当者から、ご入力のメールアドレスあてにご連絡します。</p>
+    </div>
     <div class="cdone" id="cDone" hidden>
      <h4>内容を確かめて、メールでお送りください</h4>
-     <p>「メールで送る」を押すと、メールの作成画面が開きます。宛先・件名・本文は入力済みです。そのまま送信してください。</p>
+     <p id="cDoneMsg">「メールで送る」を押すと、メールの作成画面が開きます。宛先・件名・本文は入力済みです。そのまま送信してください。</p>
      <textarea id="cOut" readonly aria-label="お問い合わせの内容"></textarea>
      <div class="acts"><a class="btn" id="cSend" href="mailto:hojokin@smartcontents.co.jp">メールで送る</a><button class="btn line" type="button" id="cCopy">内容をコピーする</button></div>
      <p class="src" id="cNote" aria-live="polite">メールの作成画面が開かない場合は、「内容をコピーする」を押し、hojokin@smartcontents.co.jp あてのメールに貼り付けてお送りください。</p>
     </div>
-    <p class="src">お問い合わせは、研修事業部（hojokin@smartcontents.co.jp）に届きます。入力した内容は、メールを送るまで、どこにも送信されません。</p>
+    <p class="src" id="cFoot">お問い合わせは、研修事業部（hojokin@smartcontents.co.jp）に届きます。入力した内容は、メールを送るまで、どこにも送信されません。</p>
    </form>
    <aside class="cbox rv">
     <p class="org">株式会社スマートコンテンツ<small>研修事業部　担当：辻・榊間</small></p>
@@ -1576,6 +1585,11 @@ $('#copyMail').addEventListener('click',function(){
 (function(){
  var form=$('#cForm');if(!form)return;
  var g=function(id){return document.getElementById(id)},val=function(id){return g(id).value.trim()};
+ // 受け口（Google Apps Script の /exec のURL）。空のときは、メールの作成画面に渡す方式だけになる。受け口のコードは inquiry/Code.gs
+ var ENDPOINT='https://script.google.com/macros/s/AKfycbzOdBmNVW7dgmzddktnGUj2LrNZJu_MkB3oRDdKPiC_vWALp81HwvzazkKYQgMFCCnJ5A/exec';
+ var BTN_LABEL=ENDPOINT?'この内容で送信する':'入力した内容を確認する';
+ g('cBtn').textContent=BTN_LABEL;
+ if(ENDPOINT)g('cFoot').textContent='「この内容で送信する」を押すと、入力した内容が研修事業部（'+MAILTO+'）に届きます。';
  form.addEventListener('submit',function(e){
   e.preventDefault();
   var err=[],topics=$$('#cTopics input:checked').map(function(c){return c.value}),m=val('cMail');
@@ -1591,11 +1605,26 @@ $('#copyMail').addEventListener('click',function(){
    '■会社名：'+co,'■お名前：'+val('cName'),'■メールアドレス：'+m,'■電話番号：'+(val('cTel')||no),
    '■業種：'+(g('cInd').value||ns),'■受講を考えている人数：'+(g('cNum').value||ns),'■研修を始めたい時期：'+(g('cWhen').value||ns),
    '■ご相談の内容：'+topics.join('／'),'■くわしい内容：',val('cMsg')||no].join('\n');
-  var sub='【AI・DX研修2026】お問い合わせ（'+co+'）';
-  g('cOut').value='宛先：'+MAILTO+'\n件名：'+sub+'\n\n'+body;
-  g('cSend').href='mailto:'+MAILTO+'?subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(body);
-  g('cNote').textContent='メールの作成画面が開かない場合は、「内容をコピーする」を押し、'+MAILTO+' あてのメールに貼り付けてお送りください。';
-  done.hidden=false;done.scrollIntoView({block:'nearest',behavior:RM?'auto':'smooth'});
+  var sub='【AI・DX研修2026】お問い合わせ（'+co+'）',okBox=g('cOk'),btn=g('cBtn');
+  // 直接送れないとき（受け口が未設定・通信できない・混み合っている）は、メールの作成画面に渡す方式に切り替える
+  function viaMail(msg){
+   g('cOut').value='宛先：'+MAILTO+'\n件名：'+sub+'\n\n'+body;
+   g('cSend').href='mailto:'+MAILTO+'?subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(body);
+   g('cDoneMsg').textContent=(msg?msg+' ':'')+'「メールで送る」を押すと、メールの作成画面が開きます。宛先・件名・本文は入力済みです。そのまま送信してください。';
+   g('cNote').textContent='メールの作成画面が開かない場合は、「内容をコピーする」を押し、'+MAILTO+' あてのメールに貼り付けてお送りください。';
+   okBox.hidden=true;done.hidden=false;done.scrollIntoView({block:'nearest',behavior:RM?'auto':'smooth'});
+  }
+  if(!ENDPOINT){viaMail();return}
+  done.hidden=true;okBox.hidden=true;btn.disabled=true;btn.textContent='送信しています…';
+  var payload={company:co,name:val('cName'),email:m,tel:val('cTel'),industry:g('cInd').value,people:g('cNum').value,when:g('cWhen').value,topics:topics.join('／'),message:val('cMsg'),agree:true,website:val('cWeb')};
+  fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)})
+   .then(function(r){return r.json()})
+   .then(function(res){
+    if(res&&res.ok){form.reset();okBox.hidden=false;okBox.scrollIntoView({block:'nearest',behavior:RM?'auto':'smooth'})}
+    else viaMail((res&&res.error)||'送信できませんでした。');
+   })
+   .catch(function(){viaMail('このページからは直接送信できませんでした。')})
+   .then(function(){btn.disabled=false;btn.textContent=BTN_LABEL});
  });
  g('cCopy').addEventListener('click',function(){
   var out=g('cOut'),note=g('cNote');
